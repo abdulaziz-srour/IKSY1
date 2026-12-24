@@ -258,7 +258,7 @@ Nicht blind abschreiben:
 | Kapitel | Stand |
 |---|---|
 | 1 bis 9 | fertig |
-| 10 Klassen, PDF | in Arbeit, Aufgaben 10.1 bis 10.4 |
+| 10 Klassen, PDF | in Arbeit: 10.2 fertig, offen 10.1, 10.3, 10.4 |
 | 11 Arrays, Session | offen |
 | 12 Datenbank | offen, für die Klausur am wichtigsten |
 | 13 XSS, CSRF | offen |
