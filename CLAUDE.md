@@ -202,11 +202,13 @@ $smarty->display("loesung.tpl");
 | `Cell(b, h, text, rahmen, zeile, ausrichtung, füllen)` | eine Zeile ohne Umbruch, Breite 0 = bis zum rechten Rand |
 | `MultiCell(b, h, text, rahmen, 'L')` | längerer Text mit Umbruch. Ohne `'L'` wird er auseinandergezogen |
 | Füllen mit `true` | nimmt die Farbe aus `SetFillColor`, ohne diese Zeile schwarz |
-| `Image(pfad, x, y, breite)` | fehlt die Datei, bleibt die Stelle leer, ohne Meldung |
+| `Image(pfad, x, y, breite)` | fehlt die Datei, bleibt die Stelle leer, ohne Meldung. Immer erst nach `AddPage()` |
+| Seite in TCPDF | A4 = 210 mm breit, 297 mm hoch. Rechtsbündig: x = 210 − Rand − Breite |
 
 | Wo steht was? | Kapitel |
 |---|---|
 | **Formularfelder mit PHP dazu** (Checkbox, Auswahlliste, Radio …) | `Spickzettel/Formular_Bausteine.md` |
+| **Farben** (Name, RGB für TCPDF, Hexcode) | `Spickzettel/Farben.md` |
 | Formulare, Tabellen, CSS | 3 |
 | `require_once` | 5 |
 | Konstanten, Operatoren, `number_format` | 6 |
