@@ -1,5 +1,14 @@
 {
-    "require": {
-        "smarty/smarty": "^5.9"
-    }
+	"name" : "hsbo/iksy",
+	"description" : "mein IKSY Projekt",
+	"authors" : [{
+			"name" : "Frank Brockmann"
+		}
+	],
+	"minimum-stability" : "stable",
+	"require" : {
+		"smarty/smarty" : "^5.5",
+		"tecnickcom/tcpdf": "^6.10",
+		"setasign/fpdi": "^2.6"
+	}
 }

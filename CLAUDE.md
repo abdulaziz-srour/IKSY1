@@ -20,6 +20,7 @@ Inhalt: [Regeln für Claude](#1-regeln-für-claude) · [Klausur](#2-klausur) · 
 
 - Sprache: Deutsch, einfach und direkt. Java ist bekannt, Vergleiche damit helfen.
 - **Ein Thread pro Kapitel.** Jedes Kapitel bekommt eine Datei `KapitelX/Kapitel_XX_*.md` im Stil der bisherigen: Vorbereitung, Fehler in den Unterlagen, Teile zum Lernen, Aufgaben mit Testwerten, Spickzettel, Fehlermeldungen.
+- **Aufgaben durchnummerieren** (10.1, 10.2, 10.3 …) in der Reihenfolge, in der sie gemacht werden. Der Ordner trägt dieselbe Nummer (`Aufgabe_10_1`). Weicht die Nummer im Skript ab, steht sie direkt darunter.
 - Vorlesungsbeispiele, Startordner und Kapitel-Datei auf GitHub bringen, damit in der VM nur noch `git pull` nötig ist.
 - **Nur Programmieraufgaben.** Keine Theoriefragen, kein JavaScript, keine Pflicht zu Kommentaren im Code.
 - Klausuraufgaben **wörtlich wie in der Klausur** und ohne Zusatzhilfen. Alle nötigen Daten (Auswahlwerte, Screenshots, Testwerte) direkt in die Datei, nicht nur ein Verweis.
@@ -157,7 +158,7 @@ Danach in Eclipse `F5` auf dem Projekt.
 KapitelX/
 ├── Kapitel_XX_*.md            Erklärung, Aufgaben, Spickzettel
 ├── Vorlesungsmaterialien/     Beispiele vom Dozenten
-└── Loesungen/Aufgabe_X_Y/     meine Lösungen
+└── Loesungen/Aufgabe_X_Y/     meine Lösungen, Nummer wie in der Kapitel-Datei
 Spickzettel/                   Bausteine zum Kopieren, kommen auf den Stick
 Klausur_Vorlage/               wächst mit jedem Kapitel, kommt auf den Stick
 ```
@@ -251,9 +252,9 @@ Nicht blind abschreiben:
 - **Kap. 7:** Im Skript steht ein Semikolon im Pfad (`autoload.php;"`).
 - **8.4:** Musterlösung rechnet falsch, sie mischt Prozent und Faktor.
 - **9.2:** Musterlösung ohne Prüfung in PHP.
-- **10.1:** Musterlösung benutzt einen alten TCPDF-Pfad.
-- **10.2:** `define` in einer Funktion, keine Prüfung.
-- **10.3:** `exit()` nach dem PDF fehlt.
+- **Skript 10.1** (bei uns 10.4): Musterlösung benutzt einen alten TCPDF-Pfad.
+- **Skript 10.2** (bei uns 10.1): `define` in einer Funktion, keine Prüfung.
+- **Skript 10.3** (bei uns 10.2): `exit()` nach dem PDF fehlt.
 - **Probeklausur 2:** Eine Klasse heißt durch einen Tippfehler `Umzugsebuehren`.
 
 ---
@@ -262,8 +263,7 @@ Nicht blind abschreiben:
 
 | Kapitel | Stand |
 |---|---|
-| 1 bis 9 | fertig |
-| 10 Klassen, PDF | in Arbeit: 10.2, 10.3, 10.4 fertig, offen 10.1 |
+| 1 bis 10 | fertig |
 | 11 Arrays, Session | offen |
 | 12 Datenbank | offen, für die Klausur am wichtigsten |
 | 13 XSS, CSRF | offen |

@@ -14,6 +14,9 @@
 			<label for="i_eigenkapital">Eigenkapital:</label>
 			<input type="number" min="{$minEigenkapital}" step="0.01" id="i_eigenkapital" name="eigenkapital" required>
 			
+			<label for="i_pdf">Ausgabe als PDF?</label>
+			<input type="checkbox" name="pdf" id="i_pdf" value="ja">
+			
 			<button type="submit">Berechnen</button>
 		</form>
 	{else}
