@@ -1,5 +1,5 @@
 <?php
-	//c
+	//produktFlyerVorlageFooter.php
 	require_once("./includes/startTemplate.inc.php");
 	require_once("./klassen/PdfFooter.inc.php");
 	require_once("./includes/euroDollarUmrechnung.inc.php");
