@@ -279,6 +279,6 @@ Nicht blind abschreiben:
 
 **Danach:** Probeklausur 1 (Copy-Shop mit Datenbank, PDF, XSS und CSRF, seit 22.12.2026 auf Sciebo), dann Probeklausur 2. Der Dozent empfiehlt, die Lösungen zu 12.1 und 13.1 als Vorlage für alle weiteren Aufgaben zu nehmen. Die Probeklausuren 3 bis 7 bleiben als Generalprobe unter Zeitdruck bis kurz vor der Klausur liegen.
 
-**Kursdateien:** zuletzt am 24.12.2026 mit Moodle und Sciebo abgeglichen. Geänderte Dateien liegen in Google Drive im Ordner „Aktualisierte Dateien (Stand 2026-12-24)“ und gelten vor den älteren Fassungen.
+**Kursdateien:** zuletzt am 24.12.2026 mit Moodle und Sciebo abgeglichen. Google Drive ist auf diesem Stand. Claude kann in Drive nur Dateien ersetzen, die Claude selbst hochgeladen hat. Ältere löscht der Nutzer vorher selbst.
 
 **`Klausur_Vorlage` kann schon:** GET/POST-Gerüst, Prüfung, Fehler- und Ergebnisanzeige, Klassen (`Sicherheit`, `Berechnung`, `PdfAusgabe`), PDF per Checkbox. **Kommt noch:** Datenbank (12), CSRF und XSS (13), Diagramm (14).
