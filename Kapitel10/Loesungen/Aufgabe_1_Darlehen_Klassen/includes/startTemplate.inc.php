@@ -1,6 +1,6 @@
 <?php
     //startTemplate.inc.php
-    $ROOT_DIR='/var/www/html/iks/Kapitel10/Loesungen/Aufgabe_10_1';
+    $ROOT_DIR='/var/www/html/iks/Kapitel10/Loesungen/Aufgabe_1_Darlehen_Klassen';
     require_once("$ROOT_DIR/vendor/autoload.php");
     
     $smarty=new Smarty\Smarty();

@@ -59,9 +59,9 @@ Was schon da ist:
 Kapitel10/
 ├── Vorlesungsmaterialien/     Beispiele des Profs
 └── Loesungen/
-    ├── Aufgabe_10_1/          Startpunkt: produktFlyer.php des Profs, dazu bilder/logo.jpg
-    ├── Aufgabe_10_2/          Startpunkt: deine fertige 9.2
-    └── Aufgabe_10_3/          nur das Gerüst, den Rest kopierst du aus Aufgabe_10_2
+    ├── Aufgabe_1_Darlehen_Klassen/    Startpunkt: deine fertige 9.2
+    ├── Aufgabe_2_Darlehen_PDF/        nur das Gerüst, den Rest kopierst du aus Aufgabe 1
+    └── Aufgabe_4_Flyer_PDF/           Startpunkt: produktFlyer.php des Profs, dazu bilder/logo.jpg
 ```
 
 Fehler und Ungenauigkeiten im Skript und in den Original-Dateien:
@@ -292,22 +292,22 @@ Abschnitt 10.7 (S. 120–122) ist JavaScript und nicht klausurrelevant, den kann
 
 Alle Lösungen in `~/eclipse-workspace/IKSY1/Kapitel10/Loesungen/`. Bewertet wird wie in der Klausur, dazu jetzt: **Funktionen als Klassenfunktionen in `klassen/`, Dateiname = Klassenname.** Kommentare sind keine Pflicht.
 
-Mach die Aufgaben in dieser Reihenfolge. Die Ordner heißen wie im Skript, damit du die Aufgabe dort wiederfindest:
+Mach die Aufgaben in dieser Reihenfolge. Aufgabe 3 hat keinen eigenen Lösungsordner, weil du dort deine `Klausur_Vorlage` umbaust.
 
 | Aufgabe | Thema | Nummer im Skript | Ordner |
 |---|---|---|---|
-| **1** | Darlehen mit Klassenfunktionen | 10.2 | `Aufgabe_10_2/` |
-| **2** | Darlehen zusätzlich als PDF | 10.3 | `Aufgabe_10_3/` |
+| **1** | Darlehen mit Klassenfunktionen | 10.2 | `Aufgabe_1_Darlehen_Klassen/` |
+| **2** | Darlehen zusätzlich als PDF | 10.3 | `Aufgabe_2_Darlehen_PDF/` |
 | **3** | `Klausur_Vorlage` mit Klassen und PDF | keine, eigene Aufgabe (10.4) | `Klausur_Vorlage/` |
-| **4** | Ein schönerer Flyer | 10.1 | `Aufgabe_10_1/` |
+| **4** | Ein schönerer Flyer | 10.1 | `Aufgabe_4_Flyer_PDF/` |
 
 ### Aufgabe 1: Darlehen mit Klassenfunktionen
 
-Skript 10.2 · Ordner `Aufgabe_10_2/`
+Skript 10.2 · Ordner `Aufgabe_1_Darlehen_Klassen/`
 
 > Erstellen Sie eine Lösung mit Klassenfunktionen zu Aufgabe 9.2.
 
-In `Aufgabe_10_2/` liegt deine fertige 9.2 und läuft schon. Bau sie um:
+In `Aufgabe_1_Darlehen_Klassen/` liegt deine fertige 9.2 und läuft schon. Bau sie um:
 
 1. Ordner `klassen/` anlegen.
 2. Aus `includes/darlehenFunktionen.inc.php` wird `klassen/Darlehen.inc.php` mit der Klasse `Darlehen`.
@@ -317,7 +317,7 @@ In `Aufgabe_10_2/` liegt deine fertige 9.2 und läuft schon. Bau sie um:
 
 Die Konstanten bleiben oben in `loesung.php`, das Template bleibt unverändert.
 
-Aufruf: `http://localhost/iks/Kapitel10/Loesungen/Aufgabe_10_2/loesung.php`
+Aufruf: `http://localhost/iks/Kapitel10/Loesungen/Aufgabe_1_Darlehen_Klassen/loesung.php`
 
 Testwerte (dieselben wie 9.2):
 
@@ -333,7 +333,7 @@ Testwerte (dieselben wie 9.2):
 
 ### Aufgabe 2: PDF alternativ zur HTML-Ausgabe
 
-Skript 10.3 · Ordner `Aufgabe_10_3/`
+Skript 10.3 · Ordner `Aufgabe_2_Darlehen_PDF/`
 
 > Ergänzen Sie die Lösung zu Aufgabe 10.2 um eine PDF Ausgabe alternativ zur HTML Ausgabe.
 
@@ -341,9 +341,9 @@ Kopier zuerst deine Aufgabe 1 in das vorbereitete Gerüst:
 
 ```bash
 cd ~/eclipse-workspace/IKSY1/Kapitel10/Loesungen
-mkdir -p Aufgabe_10_3/smarty/templates
-cp -r Aufgabe_10_2/klassen Aufgabe_10_2/loesung.php Aufgabe_10_3/
-cp Aufgabe_10_2/smarty/templates/loesung.tpl Aufgabe_10_3/smarty/templates/
+mkdir -p Aufgabe_2_Darlehen_PDF/smarty/templates
+cp -r Aufgabe_1_Darlehen_Klassen/klassen Aufgabe_1_Darlehen_Klassen/loesung.php Aufgabe_2_Darlehen_PDF/
+cp Aufgabe_1_Darlehen_Klassen/smarty/templates/loesung.tpl Aufgabe_2_Darlehen_PDF/smarty/templates/
 ```
 
 `composer.json` und `includes/startTemplate.inc.php` nicht überschreiben, sie sind schon für TCPDF und den richtigen Pfad eingestellt.
@@ -382,11 +382,11 @@ Dozenten-Tipp 11: Eine Klasse, aus der du nichts benutzt, darf nicht eingebunden
 
 ### Aufgabe 4: Ein schönerer Flyer
 
-Skript 10.1 · Ordner `Aufgabe_10_1/`
+Skript 10.1 · Ordner `Aufgabe_4_Flyer_PDF/`
 
 > Beispiel 10.3 ist kein Vorbild perfekten Layouts. Gestalten Sie die pdf-Seite schöner. Binden Sie ein Logo und Abbildungen ein. Die notwendigen Funktionen entnehmen Sie bitte der TCPDF-Dokumentation!
 
-In `Aufgabe_10_1/` liegt das Beispiel des Profs als `loesung.php`, dazu ein Beispiel-Logo in `bilder/logo.jpg`. Es geht nur ums Aussehen, eine Eingabeprüfung ist hier nicht nötig. Mindestens:
+In `Aufgabe_4_Flyer_PDF/` liegt das Beispiel des Profs als `loesung.php`, dazu ein Beispiel-Logo in `bilder/logo.jpg`. Es geht nur ums Aussehen, eine Eingabeprüfung ist hier nicht nötig. Mindestens:
 
 - die Linien oben und unten weg
 - Logo oben rechts, Überschrift groß, fett und farbig
