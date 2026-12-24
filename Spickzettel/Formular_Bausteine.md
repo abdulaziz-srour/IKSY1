@@ -6,12 +6,82 @@ Zum Nachschlagen in der Klausur. Baustein ins `<form>` kopieren, Namen anpassen,
 
 | Ich brauche | Baustein |
 |---|---|
+| das leere Formular drumherum | [Grundgerüst](#grundgerüst) |
 | eine Zahl | [Zahl](#zahl) |
 | ja oder nein, „als PDF?“ | [Checkbox](#checkbox) |
 | eins aus einer Liste | [Auswahlliste](#auswahlliste) |
 | eins von wenigen, alle sichtbar | [Radiobuttons](#radiobuttons) |
 | einen Text | [Text](#text) |
 | Datum, verstecktes Feld, Buttons | [Weitere Felder](#weitere-felder) |
+
+---
+
+## Grundgerüst
+
+Template (`loesung.tpl`), alle Bausteine von unten kommen zwischen `<form>` und den Button:
+
+```smarty
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Titel</title>
+    <link rel="stylesheet" type="text/css" href="css/formular.css">
+</head>
+<body>
+    <h2>Überschrift</h2>
+    {if isset($PHP_SELF)}
+        <form method="POST" action="{$PHP_SELF}">
+            <label for="i_zahl">Zahl:</label>
+            <input type="number" name="zahl" id="i_zahl" min="{$minZahl}" max="{$maxZahl}" required>
+
+            <button type="submit">Abschicken</button>
+        </form>
+    {else}
+        {if isset($fehler)}
+            <p>Unzulässige Eingabe.</p>
+        {else}
+            <p>{$ausgabeText}</p>
+        {/if}
+        <a href="loesung.php">Neue Eingabe</a>
+    {/if}
+</body>
+</html>
+```
+
+PHP dazu (`loesung.php`):
+
+```php
+<?php
+    define("MIN_ZAHL", 1);
+    define("MAX_ZAHL", 100);
+
+    require_once("./includes/startTemplate.inc.php");
+    require_once("./klassen/Sicherheit.inc.php");
+
+    if($_SERVER['REQUEST_METHOD'] != "POST") {
+        $smarty->assign("PHP_SELF", $_SERVER['PHP_SELF']);     // Formular anzeigen
+        $smarty->assign("minZahl", MIN_ZAHL);
+        $smarty->assign("maxZahl", MAX_ZAHL);
+    } else {
+        $zahl = $_POST["zahl"];
+        $eingabeKorrekt = Sicherheit::istZahlImBereich($zahl, MIN_ZAHL, MAX_ZAHL);
+
+        if(!$eingabeKorrekt) {
+            $smarty->assign("fehler", true);
+        } else {
+            $ausgabeText = "Die Zahl ist " . $zahl . ".";       // hier rechnen
+            $smarty->assign("ausgabeText", $ausgabeText);
+        }
+    }
+    $smarty->display("loesung.tpl");
+?>
+```
+
+- `method="POST"`: Die Werte landen in `$_POST`. Fehlt es, schickt der Browser GET, und es erscheint wieder nur das leere Formular.
+- `action="{$PHP_SELF}"`: Das Formular schickt an dieselbe Seite.
+- Der Button braucht `type="submit"` und muss **im** `<form>` stehen, die Felder auch.
+- Der Pfad zur `formular.css` muss zum Ordner passen. In der `Klausur_Vorlage` liegt sie in `css/`.
 
 ---
 
