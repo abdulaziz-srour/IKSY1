@@ -34,8 +34,8 @@
             if($eigenkapitalquote < EIGENKAPITAL_MINDESTQUOTE) {
                 if($pdfGewuenscht) {
                     $ueberschrift = "Eigenkapitalquote ist zu gering";
-                    $ausgabeText = "Ihre Eigenkapitalquote von " . $eigenkapitalquote . " %"
-                    . " liegt unter " . EIGENKAPITAL_MINDESTQUOTE  . "%.\n"
+                    $ausgabeText = "Ihre Eigenkapitalquote von " . number_format($eigenkapitalquote, 2, ",", ".") . " %"
+                    . " liegt unter " . EIGENKAPITAL_MINDESTQUOTE  . " %.\n"
                     . "Die Bank finanziert Immobilienerwerb mit einer so geringen Eigenkapitalquote nicht.";
                     
                     PdfAusgabe::gibTextAus($ueberschrift, $ausgabeText);
@@ -58,7 +58,7 @@
                     $ausgabeText= $ausgabeText . "Zinssatz: " . ZINSSATZ_PROZENT . " %\n";
                     $ausgabeText= $ausgabeText . "Tilgung: " . TILGUNG_PROZENT ." %";
                     
-                    PdfAusgabe::gibTextAus($ue, $ausgabeText);
+                    PdfAusgabe::gibTextAus($ueberschrift, $ausgabeText);
                     exit();
                 }
                 $smarty->assign("immobilienpreis", $immobilienpreis);
