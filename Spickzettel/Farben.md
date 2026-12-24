@@ -1,6 +1,6 @@
 # Farben
 
-**In der Klausur stehen die Farben als Wort** („blau und gelb im Wechsel“), nicht als Zahlen. Du brauchst also je nach Stelle den englischen Namen oder die RGB-Werte.
+**In den Probeklausuren stehen die Farben als Wort** („blau und gelb im Wechsel“), nicht als Zahlen. Du brauchst also je nach Stelle den englischen Namen oder die RGB-Werte.
 
 | Wo? | Was schreibst du? | Beispiel |
 |---|---|---|
