@@ -1,0 +1,270 @@
+# IKS 1: das Wichtigste auf einen Blick
+
+Gemeinsames Gedächtnis für alle Kapitel. **Für mich** zum Nachschlagen, wenn ich nach Wochen etwas vergessen habe. **Für Claude** als Pflichtlektüre am Anfang jedes Threads.
+
+Inhalt: [Regeln für Claude](#1-regeln-für-claude) · [Klausur](#2-klausur) · [USB-Stick](#3-usb-stick-vor-der-klausur) · [Code-Regeln](#4-code-regeln-kosten-in-der-klausur-punkte) · [Nach dem Pull](#5-nach-jedem-git-pull) · [Umgebung](#6-umgebung) · [Aufbau](#7-aufbau-des-repos) · [Nachschlagen](#8-schnell-nachschlagen) · [Fehlermeldungen](#9-häufigste-fehlermeldungen) · [Musterlösungen](#10-fehler-in-skript-und-musterlösungen) · [Stand](#11-stand)
+
+---
+
+## 1. Regeln für Claude
+
+### Diese Datei pflegen
+
+- **Zuerst lesen**, und zwar den neuesten Stand von `master`.
+- **Ergänzen, wenn etwas Neues dauerhaft wichtig ist:** Klausurinfos, Stolperfallen, Änderungen an Umgebung oder Vorlage, Wünsche zur Arbeitsweise, abgeschlossene Kapitel.
+- In den passenden Abschnitt schreiben und Veraltetes **ersetzen**, nichts doppelt. Kurz halten: Ausführliche Erklärungen gehören in die Kapitel-Datei.
+- Die Änderung am besten in denselben Pull Request packen wie die Kapitel-Dateien. Gemergt wird vom Nutzer.
+- **Das Repo ist öffentlich.** Nichts Privates hinein: keine E-Mail-Adressen, Passwörter, Tokens, Termine oder Arbeitszeiten.
+
+### So arbeiten wir
+
+- Sprache: Deutsch, einfach und direkt. Java ist bekannt, Vergleiche damit helfen.
+- **Ein Thread pro Kapitel.** Jedes Kapitel bekommt eine Datei `KapitelX/Kapitel_XX_*.md` im Stil der bisherigen: Vorbereitung, Fehler in den Unterlagen, Teile zum Lernen, Aufgaben mit Testwerten, Spickzettel, Fehlermeldungen.
+- Vorlesungsbeispiele, Startordner und Kapitel-Datei auf GitHub bringen, damit in der VM nur noch `git pull` nötig ist.
+- **Nur Programmieraufgaben.** Keine Theoriefragen, kein JavaScript, keine Pflicht zu Kommentaren im Code.
+- Klausuraufgaben **wörtlich wie in der Klausur** und ohne Zusatzhilfen. Alle nötigen Daten (Auswahlwerte, Screenshots, Testwerte) direkt in die Datei, nicht nur ein Verweis.
+- Im Spickzettel steht nur, was im Kapitel wirklich vorkam.
+- **Musterlösung erst nach dem eigenen Versuch.** Bei „fertig“: Dateien lesen, mit den Testwerten laufen lassen (auch leer, 0, negativ, zu groß), dann korrigieren. Fehler, die Punkte kosten, zuerst, reine Optik zuletzt.
+- Behauptungen über PHP, Smarty und TCPDF vorher testen.
+- Auf dem Rechner des Nutzers nur im Kursordner und im Projekt `IKSY1` etwas ändern.
+
+---
+
+## 2. Klausur
+
+Angaben des Dozenten aus Moodle. Sie gehen allem anderen vor.
+
+- **120 Minuten am Rechner**, ca. 30 Minuten vorher da sein. Termin: Februar 2027, genaues Datum bei der Hochschule prüfen.
+- Unterlagen auf dem **USB-Stick** mitbringen und **vor** dem Start auf den Rechner kopieren.
+- Ab dem Start: **kein Internet**, kein Stick, kein Handy, kein Tablet.
+- Erlaubt: alles auf Papier (Skript, Übungen, Spickzettel) und ein Taschenrechner, der nicht kommunizieren kann.
+- Aufbau wie die Probeklausuren 2 bis 7: **eine kleine Web-App** mit Formular, Prüfung, eigenen Klassen, Datenbank, Smarty und PDF, oft mit Diagramm.
+- **JavaScript kommt nicht dran** (Kapitel 15 entfällt).
+
+**Worauf der Dozent achtet:**
+
+1. Eigene Vorlage vorbereiten und in der Klausur nur anpassen.
+2. Schreibrechte für `templates_c`.
+3. Richtiges Root-Verzeichnis (`$ROOT_DIR`).
+4. Datenbankergebnisse passend auslesen, siehe `db_beispiele.php` aus der Vorlesung.
+5. Konstanten für feste Werte.
+6. Sprechende Namen.
+7. **Prüfung doppelt:** im Formular (HTML5) **und** in PHP.
+8. Sicherheit nach Datentyp (Zahl oder String). Ausgaben aus der Datenbank **immer** mit `htmlentities`.
+9. Eigene Funktionen in Klassen in einem Unterordner.
+10. Eine mitgebrachte Funktionssammlung ist erlaubt, aber in Klassen verpackt.
+11. **Benutzte Klassen müssen eingebunden sein, unbenutzte dürfen nicht eingebunden sein.**
+12. `DbFunctions` und `Sicherheit` aus der Vorlesung verwenden.
+
+> **Schnelltest zu Punkt 11 am Ende der Klausur:** Zu jeder `require_once`-Zeile einer Klasse mit Strg+F nach `Klassenname::` suchen. Kein Treffer und auch kein `new Klassenname`? Zeile löschen.
+
+---
+
+## 3. USB-Stick vor der Klausur
+
+- [ ] **`Klausur_Vorlage` mit fertigem `vendor/`-Ordner.** `vendor/` liegt **nicht auf GitHub**, und ohne Internet geht in der Klausur kein `composer install`. Also in der VM `composer install` ausführen und den Ordner **aus der VM** auf den Stick kopieren, nicht von GitHub herunterladen.
+- [ ] Nachsehen, dass in `vendor/` diese drei liegen: `smarty`, `tecnickcom` (TCPDF), `goat1000` (SVGGraph).
+- [ ] `DbFunctions`, `Sicherheit`, `db_beispiele.php`, eigene Klassen.
+- [ ] Skript, Kapitel-Dateien und Lösungen. Spickzettel zusätzlich **ausdrucken**.
+- [ ] Alles einmal auf dem Mint-Rechner (PHP 8.3) testen, nicht nur in der VM (PHP 8.5).
+
+**In der Klausur, nach dem Kopieren der Vorlage:**
+
+1. In `includes/startTemplate.inc.php` den Pfad `$ROOT_DIR` auf den neuen Ordner ändern.
+2. Schreibrechte setzen (gehen beim Kopieren über den Stick oft verloren):
+   ```bash
+   mkdir -p smarty/templates_c
+   chmod 777 smarty/templates_c
+   ```
+3. `loesung.php` im Browser öffnen, **bevor** die Klausur losgeht.
+4. Die `.sql`-Datei der Aufgabe in phpMyAdmin importieren.
+
+**Muss ich TCPDF selbst einbinden?** Nein. `startTemplate.inc.php` lädt `vendor/autoload.php`, und das lädt TCPDF automatisch. Es reicht `new TCPDF()`. Eigene Klassen aus `klassen/` dagegen immer mit `require_once`.
+
+---
+
+## 4. Code-Regeln (kosten in der Klausur Punkte)
+
+**Konstanten und Namen**
+- Alle `define` stehen **ganz oben** in `loesung.php`. Jeder feste Wert aus der Aufgabe wird eine Konstante, auch die „3“ in „ab 3 Tagen“.
+- Der Name nennt nicht den Wert: `RABATT_PROZENT`, nicht `RABATT_10`.
+
+**Prüfen und Rechnen**
+- **Erst prüfen, dann rechnen.** Die Rechnung steht im `else` nach der Prüfung, sonst stürzt die Seite bei leerem Feld oder 0 ab.
+- Unter- **und** Obergrenze prüfen, mit denselben Konstanten wie im Formular. „Größer 0“ heißt bei ganzen Zahlen `min="1"`, nicht `min="0"`.
+- Checkbox mit `isset($_POST["name"])`, Auswahlliste mit `switch` und `default` für Manipulation.
+- PHP-Prüfung testen: kurz `novalidate` ins `<form>` schreiben.
+
+**Funktionen und Klassen**
+- Werte kommen als Parameter hinein und gehen mit `return` hinaus. Kein `echo`, `define`, `$_POST`, `$smarty` oder `global` darin.
+- Klassenfunktionen sind `public static`. Aufruf von außen `Klasse::funktion()`, in derselben Klasse `self::funktion()`. Ohne `self::` geht es nicht, anders als in Java.
+
+**Smarty**
+- Kein `echo` in der PHP-Datei, `display` genau einmal am Ende.
+- Attribute in Anführungszeichen: `min="{$minGrenze}"`. Die Seite beginnt mit `<!DOCTYPE html>` und `<html lang="de">`.
+- Beträge: `{$betrag|number_format:2:",":"."} €`. Prozentsätze ohne, sonst steht da „19,00 %“.
+
+**PDF**
+- Den Ergebnistext einmal in `$ausgabeText` bauen und für HTML und PDF benutzen.
+- Vor dem PDF darf **nichts** ausgegeben werden, auch keine Warnung. Nach `$pdf->Output()` immer `exit()`.
+- Ungültige Eingabe: Fehlermeldung immer als HTML, nie als PDF.
+
+---
+
+## 5. Nach jedem `git pull`
+
+`vendor/` und `templates_c/` sind absichtlich nicht auf GitHub. In jedem **neuen** Ordner mit einer `composer.json` einmal:
+
+```bash
+mkdir -p smarty/templates_c
+chmod 777 smarty/templates_c
+composer install
+```
+
+Danach in Eclipse `F5` auf dem Projekt.
+
+- Immer **`composer install`**. Nicht `composer require tecnickcom/tcpdf`, das holt die neue Version 7, die nicht zum Kurs passt.
+- Kopierst du eine Aufgabe in einen neuen Ordner: `$ROOT_DIR` anpassen.
+- Vor dem Commit mit `git status` prüfen, dass kein `vendor/` dabei ist.
+- Rechner wechseln: vorher `git push`, am anderen `git pull`. Datenbanken gehen nicht über Git, dort die `.sql` neu importieren.
+
+---
+
+## 6. Umgebung
+
+| | Mac (Ubuntu-VM) | Linux-Mint-Rechner |
+|---|---|---|
+| System | Ubuntu 26.04 **ARM** in VMware, Cinnamon | Linux Mint 22.3 |
+| PHP | 8.5 | **8.3, wie im Kurs** |
+| Downloads | nur `arm64` / `aarch64` | `x86_64` / `amd64` |
+
+- **Adressen:** Projekt `http://localhost/iks/` (auch `/IKSY1/`), Datenbank `http://localhost/phpmyadmin`. Der Ordner ist `~/eclipse-workspace/IKSY1`.
+- **Datenbank:** Benutzer `wiInf`, das Passwort steht im Skript. Datenbanken heißen `wiInf_...`.
+- Keine Funktionen benutzen, die es erst ab PHP 8.4 gibt.
+- **Eclipse 2026-09 nicht auf 2026-12 aktualisieren:** Dort lassen sich keine PHP-Projekte anlegen ([bekannter Fehler](https://github.com/eclipse-pdt/pdt/issues/352)).
+- Rote x in `vendor` und die Warnung zu `minlength` in Eclipse sind harmlos.
+- **Debugger:** Haltepunkt setzen, einmal eine **`.php`**-Seite mit `?XDEBUG_SESSION_START=ECLIPSE` aufrufen (nicht die `.html`), dann das Formular abschicken. `F6` nächste Zeile, `F5` hinein, `F8` weiter. Aus mit `?XDEBUG_SESSION_STOP`.
+- **Alle Seiten hängen?** In Eclipse läuft noch eine Debug-Sitzung: rotes Quadrat drücken.
+- **Alte Seite im Browser?** `Strg+Umschalt+R`, und zwar auf der Formularseite.
+- **Fehlerprotokoll:** `sudo tail -n 30 /var/log/apache2/error.log`
+
+---
+
+## 7. Aufbau des Repos
+
+```
+KapitelX/
+├── Kapitel_XX_*.md            Erklärung, Aufgaben, Spickzettel
+├── Vorlesungsmaterialien/     Beispiele vom Dozenten
+└── Loesungen/Aufgabe_X_Y/     meine Lösungen
+Klausur_Vorlage/               wächst mit jedem Kapitel, kommt auf den Stick
+```
+
+So sieht eine Lösung ab Kapitel 10 aus:
+
+```
+loesung.php                         Ablauf: Konstanten, prüfen, rechnen, ausgeben
+klassen/*.inc.php                   eigene Klassen
+includes/startTemplate.inc.php      $ROOT_DIR und Smarty
+smarty/templates/loesung.tpl        HTML
+smarty/templates_c/                 muss beschreibbar sein
+composer.json, composer.lock
+vendor/                             von composer install, nicht auf GitHub
+```
+
+---
+
+## 8. Schnell nachschlagen
+
+**Ablauf von `loesung.php`:** Dieselbe Datei wird zweimal aufgerufen. Beim ersten Mal (GET) zeigt sie das Formular, nach dem Abschicken (POST) prüft und rechnet sie. `$_SERVER['PHP_SELF']` ist die Adresse der Seite selbst. Sie steht im `action` und sagt dem Template gleichzeitig „Formular anzeigen“. Im POST-Zweig wird sie deshalb nicht übergeben.
+
+```php
+if ($_SERVER['REQUEST_METHOD'] != "POST") {
+    // PHP_SELF und Grenzen ans Template übergeben
+} else {
+    // Eingaben holen, prüfen
+    if (!$eingabeKorrekt) {
+        $smarty->assign("fehler", true);
+    } else {
+        // rechnen, dann PDF mit exit() oder assign
+    }
+}
+$smarty->display("loesung.tpl");
+```
+
+| Thema | Merken |
+|---|---|
+| `$_POST` | Schlüssel ist das `name`-Attribut, nicht die `id` |
+| `new Smarty\Smarty()` | `Smarty\` ist der Namespace, wie ein Package in Java |
+| `::` und `->` | `::` für Klassenfunktionen, `->` für Objekte |
+| `Cell(b, h, text, rahmen, zeile, ausrichtung, füllen)` | eine Zeile ohne Umbruch, Breite 0 = bis zum rechten Rand |
+| `MultiCell(b, h, text, rahmen, 'L')` | längerer Text mit Umbruch. Ohne `'L'` wird er auseinandergezogen |
+| Füllen mit `true` | nimmt die Farbe aus `SetFillColor`, ohne diese Zeile schwarz |
+| `Image(pfad, x, y, breite)` | fehlt die Datei, bleibt die Stelle leer, ohne Meldung |
+
+| Wo steht was? | Kapitel |
+|---|---|
+| Formulare, Tabellen, CSS | 3 |
+| `require_once` | 5 |
+| Konstanten, Operatoren, `number_format` | 6 |
+| Smarty, Composer | 7 |
+| GET/POST-Gerüst, `if`, `switch`, Prüfung | 8 |
+| Funktionen | 9 |
+| Klassen, PDF | 10 |
+
+---
+
+## 9. Häufigste Fehlermeldungen
+
+Mehr davon steht am Ende jeder Kapitel-Datei.
+
+| Meldung | Ursache |
+|---|---|
+| `Failed opening required '…/vendor/autoload.php'` | `composer install` fehlt oder `$ROOT_DIR` ist falsch |
+| `unable to write file … templates_c` | Ordner fehlt oder `chmod 777` fehlt |
+| `Undefined array key "…"` | `name` im Formular fehlt, Checkbox nicht angehakt oder Seite direkt aufgerufen |
+| `Unsupported operand types: string …` | mit leerem Feld gerechnet, also vor der Prüfung |
+| `DivisionByZeroError` | durch 0 geteilt, vorher prüfen |
+| `Class "…" not found` | `require_once` fehlt. Bei `TCPDF`: `composer install` fehlt |
+| `Class "Smarty" not found` | `new Smarty\Smarty()` schreiben |
+| `Call to undefined function` | `Klasse::` oder `self::` vergessen |
+| `Constant … already defined` | `define` steht in einer Funktion |
+| `TCPDF ERROR: Some data has already been output` | Ausgabe oder Warnung vor dem PDF |
+| `Syntax error in template` | Klammer, `$` oder `{/if}` fehlt, oft kurz vor der gemeldeten Stelle |
+| Wert fehlt, keine Meldung | Name in `assign` und im Template verschieden |
+| `403 Forbidden` oder Ordner fehlt in der Liste | Leserechte fehlen: `chmod -R u+rwX,go+rX KapitelX`, danach `templates_c` wieder auf 777 |
+| `404 Not Found` | Pfad oder Groß-/Kleinschreibung falsch |
+
+---
+
+## 10. Fehler in Skript und Musterlösungen
+
+Nicht blind abschreiben:
+
+- **Kap. 5:** ASP- und JavaScript-Schreibweise für PHP gibt es seit PHP 7 nicht mehr, nur `<?php`.
+- **Kap. 6:** `plusOperator.php` stürzt in PHP 8 ab, Strings verbindet man mit `.`.
+- **Kap. 7:** Im Skript steht ein Semikolon im Pfad (`autoload.php;"`).
+- **8.4:** Musterlösung rechnet falsch, sie mischt Prozent und Faktor.
+- **9.2:** Musterlösung ohne Prüfung in PHP.
+- **10.1:** Musterlösung benutzt einen alten TCPDF-Pfad.
+- **10.2:** `define` in einer Funktion, keine Prüfung.
+- **10.3:** `exit()` nach dem PDF fehlt.
+- **Probeklausur 2:** Eine Klasse heißt durch einen Tippfehler `Umzugsebuehren`.
+
+---
+
+## 11. Stand
+
+| Kapitel | Stand |
+|---|---|
+| 1 bis 9 | fertig |
+| 10 Klassen, PDF | in Arbeit, Aufgaben 10.1 bis 10.4 |
+| 11 Arrays, Session | offen |
+| 12 Datenbank | offen, für die Klausur am wichtigsten |
+| 13 XSS, CSRF | offen |
+| 14 Diagramme, QR-Codes | offen |
+| 15 JavaScript | entfällt |
+
+**Danach:** Copy-Shop-Übung, dann Probeklausur 2. Die Probeklausuren 3 bis 7 bleiben als Generalprobe unter Zeitdruck bis kurz vor der Klausur liegen.
+
+**`Klausur_Vorlage` kann schon:** GET/POST-Gerüst, Prüfung, Fehler- und Ergebnisanzeige. **Kommt noch:** Klassen und PDF (Aufgabe 10.4), Datenbank (12), CSRF und XSS (13), Diagramm (14).
