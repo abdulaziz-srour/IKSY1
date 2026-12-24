@@ -40,7 +40,7 @@ Fehler und Ungenauigkeiten in den Original-Dateien, damit du dich nicht wunderst
 
 | Datei | Was nicht stimmt |
 |---|---|
-| `tenaer.html` | Der Kommentar `// k ist 6` ist **falsch**. `i` und `j` sind beide 2, also ist `k` gleich **2**. |
+| `tenaer.html` | **Vom Dozenten korrigiert** (24.11.2026): `j` ist jetzt 3, also stimmt der Kommentar `// k ist 6`. In der alten Fassung waren `i` und `j` beide 2 und `k` damit 2. |
 | `konstante.php` | `MEHRWERSTEUERSATZ` (es fehlt ein T). Funktioniert, weil der Tippfehler überall gleich ist, ist aber kein guter Name. Außerdem stehen die Werte in Anführungszeichen (`"1.19"`). PHP rechnet trotzdem richtig, weil es den String umwandelt. Schreib Zahlen ohne Anführungszeichen. |
 | `konstante2.html` | Mehrwertsteuer `1.21` statt `1.19`. Und im Skript steht danach, man ändere die Umsatzsteuer über die Zeile `GEWINNSPANNE`. Das ist ein Versehen, gemeint ist die Zeile `MEHRWERTSTEUER`. |
 | `kommentar.html` | Im Kopfkommentar steht `Dateiname: addition2.html`, die Datei heißt aber `kommentar.html`. Genau so veralten Kommentare, wenn man Dateien kopiert. |
