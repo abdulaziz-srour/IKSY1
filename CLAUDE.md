@@ -25,6 +25,7 @@ Inhalt: [Regeln für Claude](#1-regeln-für-claude) · [Klausur](#2-klausur) · 
 - Klausuraufgaben **wörtlich wie in der Klausur** und ohne Zusatzhilfen. Alle nötigen Daten (Auswahlwerte, Screenshots, Testwerte) direkt in die Datei, nicht nur ein Verweis.
 - Im Spickzettel steht nur, was im Kapitel wirklich vorkam.
 - **Musterlösung erst nach dem eigenen Versuch.** Bei „fertig“: Dateien lesen, mit den Testwerten laufen lassen (auch leer, 0, negativ, zu groß), dann korrigieren. Fehler, die Punkte kosten, zuerst, reine Optik zuletzt.
+- **Im Code nur, was in Skript oder Vorlesung vorkam** (deshalb kein `nl2br`). Anderes höchstens als Tipp nennen und dazusagen, dass es nicht aus der Vorlesung ist.
 - Behauptungen über PHP, Smarty und TCPDF vorher testen.
 - Auf dem Rechner des Nutzers nur im Kursordner und im Projekt `IKSY1` etwas ändern.
 
@@ -105,7 +106,7 @@ Angaben des Dozenten aus Moodle. Sie gehen allem anderen vor.
 - Beträge: `{$betrag|number_format:2:",":"."} €`. Prozentsätze ohne, sonst steht da „19,00 %“.
 
 **PDF**
-- Den Ergebnistext einmal in `$ausgabeText` bauen und für HTML und PDF benutzen. Im Template `{$ausgabeText|nl2br}`, damit `"\n"` auch in HTML umbricht.
+- Den Ergebnistext einmal in `$ausgabeText` bauen und für HTML und PDF benutzen. Bei mehreren Zeilen oder einer Tabelle: im Template einzelne Werte ausgeben, `$ausgabeText` mit `"\n"` nur fürs PDF.
 - Vor dem PDF darf **nichts** ausgegeben werden, auch keine Warnung. Nach `$pdf->Output()` immer `exit()`.
 - Ungültige Eingabe: Fehlermeldung immer als HTML, nie als PDF.
 

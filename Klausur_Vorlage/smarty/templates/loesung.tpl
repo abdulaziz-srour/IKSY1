@@ -21,7 +21,7 @@
 		{if isset($fehler)}
 			<p>Unzulässige Eingabe.</p>
 		{else}
-			<p>{$ausgabeText|nl2br}</p>
+			<p>{$ausgabeText}</p>
 		{/if}
 		<a href="loesung.php">Neue Berechnung</a>
 	{/if}
