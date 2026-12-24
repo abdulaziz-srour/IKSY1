@@ -40,7 +40,7 @@ Angaben des Dozenten aus Moodle. Sie gehen allem anderen vor.
 - Unterlagen auf dem **USB-Stick** mitbringen und **vor** dem Start auf den Rechner kopieren.
 - Ab dem Start: **kein Internet**, kein Stick, kein Handy, kein Tablet.
 - Erlaubt: alles auf Papier (Skript, Übungen, Spickzettel) und ein Taschenrechner, der nicht kommunizieren kann.
-- Aufbau wie die Probeklausuren 2 bis 7: **eine kleine Web-App** mit Formular, Prüfung, eigenen Klassen, Datenbank, Smarty und PDF, oft mit Diagramm.
+- Aufbau wie die Probeklausuren 1 bis 7: **eine kleine Web-App** mit Formular, Prüfung, eigenen Klassen, Datenbank, Smarty und PDF, oft mit Diagramm.
 - **JavaScript kommt nicht dran** (Kapitel 15 entfällt).
 
 **Worauf der Dozent achtet:**
@@ -255,11 +255,13 @@ Nicht blind abschreiben:
 - **Kap. 7:** Im Skript steht ein Semikolon im Pfad (`autoload.php;"`).
 - **8.4:** Musterlösung rechnet falsch, sie mischt Prozent und Faktor.
 - **9.2:** Musterlösung ohne Prüfung in PHP.
-- **Skript 10.1** (bei uns 10.4): Musterlösung benutzt einen alten TCPDF-Pfad.
+- **Skript 10.1** (bei uns 10.4): alter TCPDF-Pfad, in der neuen Fassung auf Sciebo korrigiert.
 - **Skript 10.2** (bei uns 10.1): `define` in einer Funktion, keine Prüfung.
 - **Skript 10.3** (bei uns 10.2): `exit()` nach dem PDF fehlt.
 - **Skript 11.1:** Semikolon hinter `$stadtArray=array(...)` fehlt. Skript S. 128: `echo "</pre>` ohne Abschluss.
 - **Musterlösung 11.1/11.2:** prüft die Auswahl nicht. **11.3:** Zugangsdaten ohne Konstanten.
+- **Probeklausur 1:** `loesung.php` bindet `fpdf.php` ein, benutzt aber `TCPDF`. Zeile löschen (Regel 11 in Abschnitt 2).
+- **`DbFunctions`** in Probeklausur 1 und `Uebung/Loesungen` verbindet sich mit dem Hochschulserver `pav050`. Auf dem eigenen Rechner die `localhost`-Zeile aktivieren.
 - **Probeklausur 2:** Eine Klasse heißt durch einen Tippfehler `Umzugsebuehren`.
 
 ---
@@ -275,6 +277,8 @@ Nicht blind abschreiben:
 | 14 Diagramme, QR-Codes | offen |
 | 15 JavaScript | entfällt |
 
-**Danach:** Copy-Shop-Übung, dann Probeklausur 2. Die Probeklausuren 3 bis 7 bleiben als Generalprobe unter Zeitdruck bis kurz vor der Klausur liegen.
+**Danach:** Probeklausur 1 (Copy-Shop mit Datenbank, PDF, XSS und CSRF, seit 22.12.2026 auf Sciebo), dann Probeklausur 2. Der Dozent empfiehlt, die Lösungen zu 12.1 und 13.1 als Vorlage für alle weiteren Aufgaben zu nehmen. Die Probeklausuren 3 bis 7 bleiben als Generalprobe unter Zeitdruck bis kurz vor der Klausur liegen.
+
+**Kursdateien:** zuletzt am 24.12.2026 mit Moodle und Sciebo abgeglichen. Geänderte Dateien liegen in Google Drive im Ordner „Aktualisierte Dateien (Stand 2026-12-24)“ und gelten vor den älteren Fassungen.
 
 **`Klausur_Vorlage` kann schon:** GET/POST-Gerüst, Prüfung, Fehler- und Ergebnisanzeige, Klassen (`Sicherheit`, `Berechnung`, `PdfAusgabe`), PDF per Checkbox. **Kommt noch:** Datenbank (12), CSRF und XSS (13), Diagramm (14).

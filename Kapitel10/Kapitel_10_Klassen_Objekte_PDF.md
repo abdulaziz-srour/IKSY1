@@ -76,7 +76,7 @@ Fehler und Ungenauigkeiten im Skript und in den Original-Dateien:
 | Skript S. 117 | „Klassen Euros oder Mensch“ kommen im Skript nicht vor. |
 | `euro3.tpl` | Bindet `javascript/feldkontrolle.js` ein, die Datei fehlt. Das Formular funktioniert trotzdem. |
 | `euro7.php` | Kurs 0 mit Zielwährung Euro: immer noch `DivisionByZeroError`, wie in Kapitel 9. |
-| Musterlösung Skript 10.1 | Bindet TCPDF über den alten Pfad `./klassen/TCPDF/tcpdf.php` ein. Bei dir lädt `vendor/autoload.php` TCPDF automatisch. |
+| Musterlösung Skript 10.1 | Band TCPDF bis Dezember 2026 über den alten Pfad `./klassen/TCPDF/tcpdf.php` ein. In der neuen Fassung auf Sciebo ist das korrigiert. Bei dir lädt `vendor/autoload.php` TCPDF automatisch. |
 | Musterlösung Skript 10.2 | Prüft keine Eingabe, und in `Bank.inc.php` steht `define` **in** der Funktion. Beim zweiten Aufruf kommt `Warning: Constant ZINSSATZ already defined`. |
 | Musterlösung Skript 10.3 | Kein `exit()` nach `Output()`. Danach läuft noch `display` und schickt HTML hinter dem PDF her. Das geht nur gut, weil der Browser den Rest ignoriert. |
 
