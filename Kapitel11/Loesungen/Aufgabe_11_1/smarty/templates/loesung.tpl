@@ -7,5 +7,16 @@
 </head>
 <body>
 	<h2>Kundenauswahl</h2>
+	<form method="POST" action="{$PHP_SELF}">
+        <label for="i_kunde">Kunde:</label>
+		<select name="kunde" id="i_kunde" required>
+			<option value="">Bitte auswählen</option>
+			{foreach key=kundennummer item=nachname from=$kundeArray}
+			    <option value="{$kundennummer}">{$nachname}</option>
+			{/foreach}
+		</select>
+		<button type="submit">Abschicken</button>
+    </form>
+	<p>{$ausgabeText}<p>
 </body>
 </html>
