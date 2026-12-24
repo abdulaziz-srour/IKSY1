@@ -26,14 +26,13 @@
             $smarty -> assign("fehler", true);
         } else {
             $ergebnis = Berechnung::berechneErgebnis($zahl);
+            $ausgabeText = "Das Ergebnis ist " . $ergebnis . ".";
             
             if($pdfGewuenscht) {
-                $ausgabeText = "Ergebnis: " . $ergebnis;
-                
                 PdfAusgabe::gibTextAus($ueberschrift, $ausgabeText);
                 exit();
             }
-            $smarty -> assign("ergebnis", $ergebnis);
+            $smarty -> assign("ausgabeText", $ausgabeText);
         }
     }
     $smarty -> display('loesung.tpl');

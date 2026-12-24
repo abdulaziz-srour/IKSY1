@@ -105,7 +105,7 @@ Angaben des Dozenten aus Moodle. Sie gehen allem anderen vor.
 - Beträge: `{$betrag|number_format:2:",":"."} €`. Prozentsätze ohne, sonst steht da „19,00 %“.
 
 **PDF**
-- Den Ergebnistext einmal in `$ausgabeText` bauen und für HTML und PDF benutzen.
+- Den Ergebnistext einmal in `$ausgabeText` bauen und für HTML und PDF benutzen. Im Template `{$ausgabeText|nl2br}`, damit `"\n"` auch in HTML umbricht.
 - Vor dem PDF darf **nichts** ausgegeben werden, auch keine Warnung. Nach `$pdf->Output()` immer `exit()`.
 - Ungültige Eingabe: Fehlermeldung immer als HTML, nie als PDF.
 
@@ -260,7 +260,7 @@ Nicht blind abschreiben:
 | Kapitel | Stand |
 |---|---|
 | 1 bis 9 | fertig |
-| 10 Klassen, PDF | in Arbeit: 10.2 fertig, offen 10.1, 10.3, 10.4 |
+| 10 Klassen, PDF | in Arbeit: 10.2, 10.3, 10.4 fertig, offen 10.1 |
 | 11 Arrays, Session | offen |
 | 12 Datenbank | offen, für die Klausur am wichtigsten |
 | 13 XSS, CSRF | offen |
@@ -269,4 +269,4 @@ Nicht blind abschreiben:
 
 **Danach:** Copy-Shop-Übung, dann Probeklausur 2. Die Probeklausuren 3 bis 7 bleiben als Generalprobe unter Zeitdruck bis kurz vor der Klausur liegen.
 
-**`Klausur_Vorlage` kann schon:** GET/POST-Gerüst, Prüfung, Fehler- und Ergebnisanzeige. **Kommt noch:** Klassen und PDF (Aufgabe 10.4), Datenbank (12), CSRF und XSS (13), Diagramm (14).
+**`Klausur_Vorlage` kann schon:** GET/POST-Gerüst, Prüfung, Fehler- und Ergebnisanzeige, Klassen (`Sicherheit`, `Berechnung`, `PdfAusgabe`), PDF per Checkbox. **Kommt noch:** Datenbank (12), CSRF und XSS (13), Diagramm (14).
