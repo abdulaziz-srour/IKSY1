@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Abgemeldet</title>
+<link rel="stylesheet" href="formular.css" type="text/css">
+</head>
+<body>
+	<h2>Abgemeldet</h2>
+</body>
+</html>

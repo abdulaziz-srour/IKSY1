@@ -94,7 +94,7 @@ Angaben des Dozenten aus Moodle. Sie gehen allem anderen vor.
 **Prüfen und Rechnen**
 - **Erst prüfen, dann rechnen.** Die Rechnung steht im `else` nach der Prüfung, sonst stürzt die Seite bei leerem Feld oder 0 ab.
 - Unter- **und** Obergrenze prüfen, mit denselben Konstanten wie im Formular. „Größer 0“ heißt bei ganzen Zahlen `min="1"`, nicht `min="0"`.
-- Checkbox mit `isset($_POST["name"])`, Auswahlliste mit `switch` und `default` für Manipulation.
+- Checkbox mit `isset($_POST["name"])`, Auswahlliste mit `switch` und `default` für Manipulation. Kommen die Einträge aus einem Array: `isset($array[$auswahl])`.
 - PHP-Prüfung testen: kurz `novalidate` ins `<form>` schreiben.
 
 **Funktionen und Klassen**
@@ -217,6 +217,7 @@ $smarty->display("loesung.tpl");
 | GET/POST-Gerüst, `if`, `switch`, Prüfung | 8 |
 | Funktionen | 9 |
 | Klassen, PDF | 10 |
+| Arrays, `foreach`, `asort`, Auswahlliste aus Array, Session | 11 |
 
 ---
 
@@ -236,6 +237,8 @@ Mehr davon steht am Ende jeder Kapitel-Datei.
 | `Call to undefined function` | `Klasse::` oder `self::` vergessen |
 | `Constant … already defined` | `define` steht in einer Funktion |
 | `TCPDF ERROR: Some data has already been output` | Ausgabe oder Warnung vor dem PDF |
+| `Session cannot be started after headers have already been sent` | Ausgabe vor `session_start()` |
+| `Array to string conversion` | Array mit `echo` ausgegeben, bei `[ ][ ]` im String `{ }` vergessen |
 | `Syntax error in template` | Klammer, `$` oder `{/if}` fehlt, oft kurz vor der gemeldeten Stelle |
 | Wert fehlt, keine Meldung | Name in `assign` und im Template verschieden |
 | `403 Forbidden` oder Ordner fehlt in der Liste | Leserechte fehlen: `chmod -R u+rwX,go+rX KapitelX`, danach `templates_c` wieder auf 777 |
@@ -255,6 +258,8 @@ Nicht blind abschreiben:
 - **Skript 10.1** (bei uns 10.4): Musterlösung benutzt einen alten TCPDF-Pfad.
 - **Skript 10.2** (bei uns 10.1): `define` in einer Funktion, keine Prüfung.
 - **Skript 10.3** (bei uns 10.2): `exit()` nach dem PDF fehlt.
+- **Skript 11.1:** Semikolon hinter `$stadtArray=array(...)` fehlt. Skript S. 128: `echo "</pre>` ohne Abschluss.
+- **Musterlösung 11.1/11.2:** prüft die Auswahl nicht. **11.3:** Zugangsdaten ohne Konstanten.
 - **Probeklausur 2:** Eine Klasse heißt durch einen Tippfehler `Umzugsebuehren`.
 
 ---
@@ -264,7 +269,7 @@ Nicht blind abschreiben:
 | Kapitel | Stand |
 |---|---|
 | 1 bis 10 | fertig |
-| 11 Arrays, Session | offen |
+| 11 Arrays, Session | Kapitel-Datei und Startordner fertig, Aufgaben 11.1 bis 11.3 offen |
 | 12 Datenbank | offen, für die Klausur am wichtigsten |
 | 13 XSS, CSRF | offen |
 | 14 Diagramme, QR-Codes | offen |
