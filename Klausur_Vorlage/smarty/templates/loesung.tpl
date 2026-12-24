@@ -11,6 +11,10 @@
 		<form method="POST" action="{$PHP_SELF}">
 			<label for="i_zahl">Zahl:</label>
 			<input id="i_zahl" type="number" name="zahl" min="{$minGrenze}" max="{$maxGrenze}" required>
+			
+			<label for="i_pdf">Ausgabe als PDF?</label>
+			<input type="checkbox" name="pdf" id="i_pdf" value="ja">
+			
 			<button type="submit">Abschicken</button>
 		</form>
 	{else}

@@ -3,8 +3,9 @@
     define("MAX_GRENZE", 100);
     
     require_once("./includes/startTemplate.inc.php");
-    require_once("./includes/pruefFunktionen.inc.php");
-    require_once("./includes/berechnungsFunktionen.inc.php");
+    require_once("./klassen/Sicherheit.inc.php");
+    require_once("./klassen/Berechnung.inc.php");
+    require_once("./klassen/PdfAusgabe.inc.php");
     
     $PHP_SELF = $_SERVER['PHP_SELF'];
     $REQUEST_METHOD = $_SERVER['REQUEST_METHOD'];
@@ -18,12 +19,20 @@
         $smarty -> assign("maxGrenze", MAX_GRENZE);
     } else {
         $zahl = $_POST["zahl"];
-        $eingabeKorrekt = istZahlImBereich($zahl, MIN_GRENZE, MAX_GRENZE);
+        $pdfGewuenscht = isset($_POST["pdf"]);
+        $eingabeKorrekt = Sicherheit::istZahlImBereich($zahl, MIN_GRENZE, MAX_GRENZE);
         
         if(!$eingabeKorrekt) {
             $smarty -> assign("fehler", true);
         } else {
-            $ergebnis = berechneErgebnis($zahl);
+            $ergebnis = Berechnung::berechneErgebnis($zahl);
+            
+            if($pdfGewuenscht) {
+                $ausgabeText = "Ergebnis: " . $ergebnis;
+                
+                PdfAusgabe::gibTextAus($ueberschrift, $ausgabeText);
+                exit();
+            }
             $smarty -> assign("ergebnis", $ergebnis);
         }
     }
