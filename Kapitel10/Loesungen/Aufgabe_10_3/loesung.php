@@ -32,6 +32,15 @@
             $eigenkapitalquote = Darlehen::berechneEigenkapitalquote($eigenkapital, $immobilienpreis);
             
             if($eigenkapitalquote < EIGENKAPITAL_MINDESTQUOTE) {
+                if($pdfGewuenscht) {
+                    $ueberschrift = "Eigenkapitalquote ist zu gering";
+                    $ausgabeText = "Ihre Eigenkapitalquote von " . $eigenkapitalquote . " %"
+                    . " liegt unter " . EIGENKAPITAL_MINDESTQUOTE  . "%.\n"
+                    . "Die Bank finanziert Immobilienerwerb mit einer so geringen Eigenkapitalquote nicht.";
+                    
+                    PdfAusgabe::gibTextAus($ueberschrift, $ausgabeText);
+                    exit();
+                }
                 $smarty->assign("eigenkapitalquoteZuGering", true);
                 $smarty->assign("eigenkapitalquote", $eigenkapitalquote);
                 $smarty->assign("eigenkapitalMindestquote", EIGENKAPITAL_MINDESTQUOTE);
@@ -40,6 +49,7 @@
                 $monatlicheBelastung = Darlehen::berechneMonatlicheBelastung($darlehensbetrag, ZINSSATZ_PROZENT, TILGUNG_PROZENT);
                 
                 if($pdfGewuenscht) {
+                    $ueberschrift = "Darlehen mit Mindest-Eigenkapitalquote";
                     $ausgabeText= "Immobilienpreis: " . number_format($immobilienpreis, 2, ",", ".") . " €\n";
                     $ausgabeText= $ausgabeText . "Eigenkapital: " . number_format($eigenkapital, 2, ",", ".") . " €\n";
                     $ausgabeText= $ausgabeText . "Eigenkapitalquote: " . number_format($eigenkapitalquote, 2, ",", ".") . " %\n";
@@ -48,7 +58,7 @@
                     $ausgabeText= $ausgabeText . "Zinssatz: " . ZINSSATZ_PROZENT . " %\n";
                     $ausgabeText= $ausgabeText . "Tilgung: " . TILGUNG_PROZENT ." %";
                     
-                    PdfAusgabe::gibTextAus("Darlehen mit Mindest-Eigenkapitalquote", $ausgabeText);
+                    PdfAusgabe::gibTextAus($ue, $ausgabeText);
                     exit();
                 }
                 $smarty->assign("immobilienpreis", $immobilienpreis);
