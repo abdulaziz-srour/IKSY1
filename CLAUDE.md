@@ -20,6 +20,7 @@ Inhalt: [Regeln für Claude](#1-regeln-für-claude) · [Klausur](#2-klausur) · 
 
 - Sprache: Deutsch, einfach und direkt. Java ist bekannt, Vergleiche damit helfen.
 - **Ein Thread pro Kapitel.** Jedes Kapitel bekommt eine Datei `KapitelX/Kapitel_XX_*.md` im Stil der bisherigen: Vorbereitung, Fehler in den Unterlagen, Teile zum Lernen, Aufgaben mit Testwerten, Spickzettel, Fehlermeldungen.
+- **Aufgaben in der Kapitel-Datei durchnummerieren** (Aufgabe 1, 2, 3 …), in der Reihenfolge, in der sie gemacht werden. Skriptnummer und Ordner stehen direkt darunter. Die Ordner heißen weiter wie im Skript.
 - Vorlesungsbeispiele, Startordner und Kapitel-Datei auf GitHub bringen, damit in der VM nur noch `git pull` nötig ist.
 - **Nur Programmieraufgaben.** Keine Theoriefragen, kein JavaScript, keine Pflicht zu Kommentaren im Code.
 - Klausuraufgaben **wörtlich wie in der Klausur** und ohne Zusatzhilfen. Alle nötigen Daten (Auswahlwerte, Screenshots, Testwerte) direkt in die Datei, nicht nur ein Verweis.

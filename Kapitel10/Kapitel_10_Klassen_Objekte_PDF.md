@@ -1,16 +1,16 @@
 # Kapitel 10: Klassen und Objekte, Klassenfunktionen, PDF mit TCPDF
 
-Skript `phpScript.pdf`, Seiten 110–122 · Beispiele: `Kapitel10/Vorlesungsmaterialien` · Aufgaben 10.1 bis 10.3 + 10.4 klausurnah
+Skript `phpScript.pdf`, Seiten 110–122 · Beispiele: `Kapitel10/Vorlesungsmaterialien` · 4 Aufgaben
 
 So gehst du vor: Erst die Vorbereitung, dann Teil A bis D lesen und die „Selbst ausprobieren“-Schritte machen. Danach löst du in Teil E die Aufgaben.
 
 | Block (1,5 h) | Inhalt |
 |---|---|
 | 1 | Vorbereitung, Teil A bis D |
-| 2 | Aufgabe 10.2, dann 10.3 |
-| 3 | Aufgabe 10.4, dann 10.1 |
+| 2 | Aufgabe 1, dann Aufgabe 2 |
+| 3 | Aufgabe 3, dann Aufgabe 4 |
 
-10.1 steht am Schluss, weil es dort nur ums Aussehen geht. Wird die Zeit knapp, ist das die Aufgabe, die du verschieben kannst.
+Aufgabe 4 steht am Schluss, weil es dort nur ums Aussehen geht. Wird die Zeit knapp, ist das die Aufgabe, die du verschieben kannst.
 
 **Warum dieses Kapitel wichtig ist:** In der `loesung.php` von Probeklausur 2 stehen genau die zwei Dinge aus diesem Kapitel, Klassenfunktionen und PDF:
 
@@ -61,7 +61,7 @@ Kapitel10/
 └── Loesungen/
     ├── Aufgabe_10_1/          Startpunkt: produktFlyer.php des Profs, dazu bilder/logo.jpg
     ├── Aufgabe_10_2/          Startpunkt: deine fertige 9.2
-    └── Aufgabe_10_3/          nur das Gerüst, den Rest kopierst du aus 10.2
+    └── Aufgabe_10_3/          nur das Gerüst, den Rest kopierst du aus Aufgabe_10_2
 ```
 
 Fehler und Ungenauigkeiten im Skript und in den Original-Dateien:
@@ -292,7 +292,18 @@ Abschnitt 10.7 (S. 120–122) ist JavaScript und nicht klausurrelevant, den kann
 
 Alle Lösungen in `~/eclipse-workspace/IKSY1/Kapitel10/Loesungen/`. Bewertet wird wie in der Klausur, dazu jetzt: **Funktionen als Klassenfunktionen in `klassen/`, Dateiname = Klassenname.** Kommentare sind keine Pflicht.
 
-### Aufgabe 10.2 (Skript): Darlehen mit Klassenfunktionen
+Mach die Aufgaben in dieser Reihenfolge. Die Ordner heißen wie im Skript, damit du die Aufgabe dort wiederfindest:
+
+| Aufgabe | Thema | Nummer im Skript | Ordner |
+|---|---|---|---|
+| **1** | Darlehen mit Klassenfunktionen | 10.2 | `Aufgabe_10_2/` |
+| **2** | Darlehen zusätzlich als PDF | 10.3 | `Aufgabe_10_3/` |
+| **3** | `Klausur_Vorlage` mit Klassen und PDF | keine, eigene Aufgabe (10.4) | `Klausur_Vorlage/` |
+| **4** | Ein schönerer Flyer | 10.1 | `Aufgabe_10_1/` |
+
+### Aufgabe 1: Darlehen mit Klassenfunktionen
+
+Skript 10.2 · Ordner `Aufgabe_10_2/`
 
 > Erstellen Sie eine Lösung mit Klassenfunktionen zu Aufgabe 9.2.
 
@@ -320,11 +331,13 @@ Testwerte (dieselben wie 9.2):
 | leer (mit `novalidate`) | 50000 | **Unzulässige Eingabe** |
 | 0 (mit `novalidate`) | 0 | **Unzulässige Eingabe** |
 
-### Aufgabe 10.3 (Skript): PDF alternativ zur HTML-Ausgabe
+### Aufgabe 2: PDF alternativ zur HTML-Ausgabe
+
+Skript 10.3 · Ordner `Aufgabe_10_3/`
 
 > Ergänzen Sie die Lösung zu Aufgabe 10.2 um eine PDF Ausgabe alternativ zur HTML Ausgabe.
 
-Kopier zuerst deine 10.2 in das vorbereitete Gerüst:
+Kopier zuerst deine Aufgabe 1 in das vorbereitete Gerüst:
 
 ```bash
 cd ~/eclipse-workspace/IKSY1/Kapitel10/Loesungen
@@ -345,18 +358,20 @@ Erst prüfen, dann PDF: Bei unzulässiger Eingabe kommt **immer** die HTML-Fehle
 
 | Eingabe | Häkchen | Ausgabe |
 |---|---|---|
-| 300000 / 90000 | nein | HTML-Tabelle wie in 10.2 |
+| 300000 / 90000 | nein | HTML-Tabelle wie in Aufgabe 1 |
 | 300000 / 90000 | ja | PDF mit 300.000,00 €, 90.000,00 € und **1.050,00 €** |
 | 300000 / 60000 | ja | PDF mit dem Ablehnungstext, mit Zeilenumbruch, nichts läuft aus der Seite |
 | 200000 / 250000 | ja | **HTML** „Unzulässige Eingabe.“ |
 
-### Aufgabe 10.4 (Klausur-Vorlage, Schritt 4): Klassen und PDF
+### Aufgabe 3: Klausur-Vorlage mit Klassen und PDF (Schritt 4)
+
+Nicht im Skript · Ordner `Klausur_Vorlage/`
 
 Deine `Klausur_Vorlage` bekommt die Struktur, mit der du in die Klausur gehst. TCPDF steht dort schon in der `composer.json`, ein `composer install` im Ordner reicht.
 
 1. `klassen/Sicherheit.inc.php` mit `istZahlImBereich`.
 2. `klassen/Berechnung.inc.php` mit `berechneErgebnis($zahl)`. In der Klausur benennst du Klasse **und** Datei um, z. B. `Umzugsgebuehren`.
-3. `klassen/PdfAusgabe.inc.php` aus 10.3 kopieren.
+3. `klassen/PdfAusgabe.inc.php` aus Aufgabe 2 kopieren.
 4. Checkbox „Als PDF ausgeben“ ins Template.
 5. In `loesung.php` das Ergebnis als `$ausgabeText` bauen, z. B. „Das Ergebnis ist 42.“, und diesen einen Text für HTML **und** PDF benutzen. So machen es auch die Musterlösungen der Probeklausuren 2 und 3.
 6. Alte Dateien `pruefFunktionen.inc.php` und `berechnungsFunktionen.inc.php` löschen.
@@ -365,7 +380,9 @@ Test: 21 ergibt 42 als HTML und als PDF. Leer und 101 (mit `novalidate`) ergeben
 
 Dozenten-Tipp 11: Eine Klasse, aus der du nichts benutzt, darf nicht eingebunden werden. Verlangt die Klausur **kein** PDF, lösch das `require_once` für `PdfAusgabe`.
 
-### Aufgabe 10.1 (Skript): Ein schönerer Flyer
+### Aufgabe 4: Ein schönerer Flyer
+
+Skript 10.1 · Ordner `Aufgabe_10_1/`
 
 > Beispiel 10.3 ist kein Vorbild perfekten Layouts. Gestalten Sie die pdf-Seite schöner. Binden Sie ein Logo und Abbildungen ein. Die notwendigen Funktionen entnehmen Sie bitte der TCPDF-Dokumentation!
 
