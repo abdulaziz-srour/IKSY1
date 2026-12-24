@@ -24,7 +24,7 @@ Inhalt: [Regeln für Claude](#1-regeln-für-claude) · [Klausur](#2-klausur) · 
 - Vorlesungsbeispiele, Startordner und Kapitel-Datei auf GitHub bringen, damit in der VM nur noch `git pull` nötig ist.
 - **Nur Programmieraufgaben.** Keine Theoriefragen, kein JavaScript, keine Pflicht zu Kommentaren im Code.
 - Klausuraufgaben **wörtlich wie in der Klausur** und ohne Zusatzhilfen. Alle nötigen Daten (Auswahlwerte, Screenshots, Testwerte) direkt in die Datei, nicht nur ein Verweis.
-- Im Spickzettel steht nur, was im Kapitel wirklich vorkam.
+- Im Spickzettel steht nur, was im Kapitel wirklich vorkam. Kurz, aber mit allem, was man zum Thema braucht, damit man nicht in mehreren Dateien suchen muss.
 - **Musterlösung erst nach dem eigenen Versuch.** Bei „fertig“: Dateien lesen, mit den Testwerten laufen lassen (auch leer, 0, negativ, zu groß), dann korrigieren. Fehler, die Punkte kosten, zuerst, reine Optik zuletzt.
 - **Im Code nur, was in Skript oder Vorlesung vorkam** (deshalb kein `nl2br`). Anderes höchstens als Tipp nennen und dazusagen, dass es nicht aus der Vorlesung ist.
 - Behauptungen über PHP, Smarty und TCPDF vorher testen.
@@ -208,7 +208,7 @@ $smarty->display("loesung.tpl");
 
 | Wo steht was? | Kapitel |
 |---|---|
-| **Formularfelder mit PHP dazu** (Checkbox, Auswahlliste, Radio …) | `Spickzettel/Formular_Bausteine.md` |
+| **Formular-Grundgerüst und alle Felder mit PHP dazu** (Checkbox, Auswahlliste mit `foreach`, Radio …) | `Spickzettel/Formular_Bausteine.md` |
 | **Farben** (Name, RGB für TCPDF, Hexcode) | `Spickzettel/Farben.md` |
 | Formulare, Tabellen, CSS | 3 |
 | `require_once` | 5 |
