@@ -1,0 +1,50 @@
+<?php
+    //loesung.php
+    require_once("./includes/startTemplate.inc.php");
+    //tecnickcom/tcpdf require_once ("./klassen/TCPDF/tcpdf.php");
+    require_once("./includes/euroDollarUmrechnung.inc.php");
+    DEFINE('SEIFE_PREIS', 3);
+    DEFINE('ZAHNPASTA_PREIS', 4);
+    DEFINE('ZAHNSEIDE_PREIS', 5);
+    DEFINE('ENCODING', "UTF-8");
+    $PHP_SELF=$_SERVER['PHP_SELF'];
+    $REQUEST_METHOD=$_SERVER['REQUEST_METHOD'];
+    if ($REQUEST_METHOD!="POST")
+    {
+        $smarty->assign('PHP_SELF', $PHP_SELF);
+        $smarty->display('loesung.tpl');
+    }
+    else
+    {
+        $kurs=$_POST['kurs'];
+        $zielwaehrung="Dollar";
+        $heute=date('d.m.Y');
+        $einleitungstext = mb_convert_encoding("Dies ist ein schöner Text", ENCODING);
+        $dollarpreisSeife=euroDollarUmrechnung($zielwaehrung, SEIFE_PREIS, $kurs);
+        $dollarpreisZahnpasta=euroDollarUmrechnung($zielwaehrung, ZAHNPASTA_PREIS, $kurs);
+        $dollarpreisZahnseide=euroDollarUmrechnung($zielwaehrung, ZAHNSEIDE_PREIS, $kurs);
+        $produkt1="Seife   " . SEIFE_PREIS . " $dollarpreisSeife";
+        $produkt2="Zahnpasta   " . ZAHNPASTA_PREIS . " $dollarpreisZahnpasta";
+        $produkt3="Zahnseide   " . ZAHNSEIDE_PREIS . " $dollarpreisZahnseide";
+        $xTextStart=10;
+        $pdf=new TCPDF();
+        $pdf->SetFont('Helvetica', "", 12);
+        $pdf->AddPage();
+        $pdf->SetXY($xTextStart, 30);
+        $pdf->Cell(16, 3, $heute);
+
+        $pdf->SetXY($xTextStart, 100);
+        $pdf->MultiCell(0, 20, $einleitungstext);
+
+        $pdf->SetXY($xTextStart, 110);
+        $pdf->Cell(4, 20, $produkt1);
+
+        $pdf->SetXY($xTextStart, 119);
+        $pdf->Cell(4, 20, $produkt2);
+
+        $pdf->SetXY($xTextStart, 124);
+        $pdf->Cell(4, 20, $produkt3);
+
+        $pdf->Output();
+    }
+?>
