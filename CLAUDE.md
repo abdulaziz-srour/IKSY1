@@ -65,7 +65,7 @@ Angaben des Dozenten aus Moodle. Sie gehen allem anderen vor.
 - [ ] **`Klausur_Vorlage` mit fertigem `vendor/`-Ordner.** `vendor/` liegt **nicht auf GitHub**, und ohne Internet geht in der Klausur kein `composer install`. Also in der VM `composer install` ausführen und den Ordner **aus der VM** auf den Stick kopieren, nicht von GitHub herunterladen.
 - [ ] Nachsehen, dass in `vendor/` diese drei liegen: `smarty`, `tecnickcom` (TCPDF), `goat1000` (SVGGraph).
 - [ ] `DbFunctions`, `Sicherheit`, `db_beispiele.php`, eigene Klassen.
-- [ ] Skript, Kapitel-Dateien und Lösungen. Spickzettel zusätzlich **ausdrucken**.
+- [ ] **Das ganze Projekt** `IKSY1` mit `Spickzettel/`, Kapitel-Dateien und Lösungen, dazu das Skript. Spickzettel zusätzlich **ausdrucken**.
 - [ ] Alles einmal auf dem Mint-Rechner (PHP 8.3) testen, nicht nur in der VM (PHP 8.5).
 
 **In der Klausur, nach dem Kopieren der Vorlage:**
@@ -157,6 +157,7 @@ KapitelX/
 ├── Kapitel_XX_*.md            Erklärung, Aufgaben, Spickzettel
 ├── Vorlesungsmaterialien/     Beispiele vom Dozenten
 └── Loesungen/Aufgabe_X_Y/     meine Lösungen
+Spickzettel/                   Bausteine zum Kopieren, kommen auf den Stick
 Klausur_Vorlage/               wächst mit jedem Kapitel, kommt auf den Stick
 ```
 
@@ -204,6 +205,7 @@ $smarty->display("loesung.tpl");
 
 | Wo steht was? | Kapitel |
 |---|---|
+| **Formularfelder mit PHP dazu** (Checkbox, Auswahlliste, Radio …) | `Spickzettel/Formular_Bausteine.md` |
 | Formulare, Tabellen, CSS | 3 |
 | `require_once` | 5 |
 | Konstanten, Operatoren, `number_format` | 6 |
