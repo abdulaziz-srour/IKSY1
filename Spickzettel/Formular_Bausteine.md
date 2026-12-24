@@ -1,24 +1,27 @@
 # Formular-Bausteine: HTML, PHP und Ausgabe
 
-Zum Nachschlagen in der Klausur. Baustein ins `<form>` kopieren, Namen anpassen, fertig. In die Lösung kommt nur, was die Aufgabe verlangt.
+Ablauf in der Klausur: [Grundgerüst](#grundgerüst) kopieren, Felder einsetzen, Namen anpassen, Prüfungen ergänzen.
 
-**Immer gleich:** `name` ist der Schlüssel in `$_POST`. `for` beim Label ist gleich der `id` des Feldes.
+| Ich brauche | Baustein | Prüfung in PHP |
+|---|---|---|
+| eine Zahl | [Zahl](#zahl) | `Sicherheit::istZahlImBereich($zahl, MIN, MAX)` |
+| einen Text | [Text](#text) | `$name != "" && mb_strlen($name) <= MAX_LAENGE` |
+| eins aus einer Liste | [Auswahlliste](#auswahlliste) | `isset($liste[$auswahl])` oder `switch` mit `default` |
+| ja oder nein, „als PDF?“ | [Checkbox](#checkbox) | keine, nur `isset($_POST["pdf"])` |
+| eins von wenigen, alle sichtbar | [Radiobuttons](#radiobuttons) | `isset`, dann wie Auswahlliste |
+| Datum, Passwort, verstecktes Feld | [Weitere Felder](#weitere-felder) | je nach Feld |
 
-| Ich brauche | Baustein |
-|---|---|
-| das leere Formular drumherum | [Grundgerüst](#grundgerüst) |
-| eine Zahl | [Zahl](#zahl) |
-| ja oder nein, „als PDF?“ | [Checkbox](#checkbox) |
-| eins aus einer Liste | [Auswahlliste](#auswahlliste) |
-| eins von wenigen, alle sichtbar | [Radiobuttons](#radiobuttons) |
-| einen Text | [Text](#text) |
-| Datum, verstecktes Feld, Buttons | [Weitere Felder](#weitere-felder) |
+**Gilt für alle Felder:**
+
+- `name` ist der Schlüssel in `$_POST`. Ohne `name` kommt nichts an.
+- `for` beim Label ist gleich der `id` des Feldes.
+- Immer **doppelt prüfen**: im HTML (`required`, `min`, `max`) und in PHP.
 
 ---
 
 ## Grundgerüst
 
-Template (`loesung.tpl`), alle Bausteine von unten kommen zwischen `<form>` und den Button:
+`loesung.tpl`:
 
 ```smarty
 <!DOCTYPE html>
@@ -32,9 +35,7 @@ Template (`loesung.tpl`), alle Bausteine von unten kommen zwischen `<form>` und 
     <h2>Überschrift</h2>
     {if isset($PHP_SELF)}
         <form method="POST" action="{$PHP_SELF}">
-            <label for="i_zahl">Zahl:</label>
-            <input type="number" name="zahl" id="i_zahl" min="{$minZahl}" max="{$maxZahl}" required>
-
+            <!-- hier die Felder -->
             <button type="submit">Abschicken</button>
         </form>
     {else}
@@ -49,28 +50,38 @@ Template (`loesung.tpl`), alle Bausteine von unten kommen zwischen `<form>` und 
 </html>
 ```
 
-PHP dazu (`loesung.php`):
+`loesung.php`:
 
 ```php
 <?php
-    define("MIN_ZAHL", 1);
-    define("MAX_ZAHL", 100);
+    define("MIN_ANZAHL", 1);
+    define("MAX_ANZAHL", 100);
+    define("MAX_LAENGE_NAME", 30);
 
     require_once("./includes/startTemplate.inc.php");
     require_once("./klassen/Sicherheit.inc.php");
 
-    if($_SERVER['REQUEST_METHOD'] != "POST") {
-        $smarty->assign("PHP_SELF", $_SERVER['PHP_SELF']);     // Formular anzeigen
-        $smarty->assign("minZahl", MIN_ZAHL);
-        $smarty->assign("maxZahl", MAX_ZAHL);
-    } else {
-        $zahl = $_POST["zahl"];
-        $eingabeKorrekt = Sicherheit::istZahlImBereich($zahl, MIN_ZAHL, MAX_ZAHL);
+    // Arrays für Auswahllisten hier, vor dem if
 
+    if($_SERVER['REQUEST_METHOD'] != "POST") {
+        $smarty->assign("PHP_SELF", $_SERVER['PHP_SELF']);
+        $smarty->assign("minAnzahl", MIN_ANZAHL);
+        $smarty->assign("maxAnzahl", MAX_ANZAHL);
+        $smarty->assign("maxLaengeName", MAX_LAENGE_NAME);
+    } else {
+        // 1. Werte holen
+        $anzahl = $_POST["anzahl"];
+        $name = trim($_POST["name"]);
+
+        // 2. prüfen: die erste mit =, alle weiteren mit $eingabeKorrekt && ...
+        $eingabeKorrekt = Sicherheit::istZahlImBereich($anzahl, MIN_ANZAHL, MAX_ANZAHL);
+        $eingabeKorrekt = $eingabeKorrekt && $name != "" && mb_strlen($name) <= MAX_LAENGE_NAME;
+
+        // 3. erst nach allen Prüfungen rechnen
         if(!$eingabeKorrekt) {
             $smarty->assign("fehler", true);
         } else {
-            $ausgabeText = "Die Zahl ist " . $zahl . ".";       // hier rechnen
+            $ausgabeText = htmlentities($name) . " bestellt " . $anzahl . " Stück.";
             $smarty->assign("ausgabeText", $ausgabeText);
         }
     }
@@ -78,10 +89,7 @@ PHP dazu (`loesung.php`):
 ?>
 ```
 
-- `method="POST"`: Die Werte landen in `$_POST`. Fehlt es, schickt der Browser GET, und es erscheint wieder nur das leere Formular.
-- `action="{$PHP_SELF}"`: Das Formular schickt an dieselbe Seite.
-- Der Button braucht `type="submit"` und muss **im** `<form>` stehen, die Felder auch.
-- Der Pfad zur `formular.css` muss zum Ordner passen. In der `Klausur_Vorlage` liegt sie in `css/`.
+Fehlt `$eingabeKorrekt &&` bei einer späteren Prüfung, überschreibt sie einen früheren Fehler.
 
 ---
 
@@ -92,12 +100,94 @@ PHP dazu (`loesung.php`):
 <input type="number" name="anzahl" id="i_anzahl" min="{$minAnzahl}" max="{$maxAnzahl}" required>
 ```
 
-Kommazahlen erlauben: `step="0.01"` ergänzen.
-
 ```php
 $anzahl = $_POST["anzahl"];
 $eingabeKorrekt = Sicherheit::istZahlImBereich($anzahl, MIN_ANZAHL, MAX_ANZAHL);
 ```
+
+Kommazahlen erlauben: `step="0.01"` ergänzen. In PHP kommt die Zahl immer mit Punkt an (`2.5`).
+
+---
+
+## Text
+
+```html
+<label for="i_name">Name:</label>
+<input type="text" name="name" id="i_name" maxlength="{$maxLaengeName}" required>
+```
+
+```php
+$name = trim($_POST["name"]);                       // Leerzeichen am Rand weg
+$eingabeKorrekt = $eingabeKorrekt && $name != "" && mb_strlen($name) <= MAX_LAENGE_NAME;
+```
+
+- **Ausgabe im HTML immer mit `htmlentities($name)`.** Im PDF ohne, sonst steht dort `&uuml;` statt `ü`.
+- Nur bestimmte Wörter: `pattern="klein|mittel|groß" title="klein, mittel oder groß"`
+- Fünfstellige PLZ: `pattern="[0-9]{literal}{5}{/literal}" title="5 Ziffern"`. `{literal}` nur im `.tpl`, in einer `.html`-Datei steht `[0-9]{5}`.
+
+---
+
+## Auswahlliste
+
+`value` kommt in PHP an, der Text dazwischen ist nur für den Benutzer. Die leere erste Option mit `required` erzwingt eine Auswahl.
+
+### Einträge aus einem Array, mit foreach
+
+Für viele Einträge oder Daten, die schon in einem Array stehen. Schlüssel = `value`, Wert = sichtbarer Text.
+
+```php
+// VOR dem if, denn Formular (GET) und Prüfung (POST) brauchen das Array
+$kundeArray = array("00328" => "Schneider", "34223" => "Meier", "3543" => "Schmidt");
+asort($kundeArray);                                 // nach Namen sortieren, Schlüssel bleiben
+
+// im GET-Zweig
+$smarty->assign("kundeArray", $kundeArray);
+
+// im POST-Zweig
+$kundennummer = $_POST["kundennummer"];
+$eingabeKorrekt = $eingabeKorrekt && isset($kundeArray[$kundennummer]);
+// erst im else nach der Prüfung:
+$kundenname = $kundeArray[$kundennummer];
+```
+
+```smarty
+<label for="i_kunde">Kunde:</label>
+<select name="kundennummer" id="i_kunde" required>
+    <option value="">bitte wählen</option>
+    {foreach key=kundennummer item=nachname from=$kundeArray}
+        <option value="{$kundennummer}">{$nachname}</option>
+    {/foreach}
+</select>
+```
+
+Merken: `key=` und `item=` **ohne** `$`, `from=` und die Ausgabe **mit** `$`. Nie `sort`, das ersetzt die Schlüssel durch 0, 1, 2.
+
+### Wenige feste Einträge
+
+```html
+<label for="i_format">Papierformat:</label>
+<select name="format" id="i_format" required>
+    <option value="">bitte wählen</option>
+    <option value="a4">A4</option>
+    <option value="a3">A3</option>
+</select>
+```
+
+```php
+$format = $_POST["format"];
+switch($format) {                                   // steht NACH der ersten Prüfung
+    case "a4":
+        $preisProSeite = PREIS_A4;
+        break;
+    case "a3":
+        $preisProSeite = PREIS_A3;
+        break;
+    default:
+        $eingabeKorrekt = false;                    // leer oder manipuliert
+}
+```
+
+Vorauswahl: `selected` in die `<option>` schreiben.
 
 ---
 
@@ -109,51 +199,18 @@ $eingabeKorrekt = Sicherheit::istZahlImBereich($anzahl, MIN_ANZAHL, MAX_ANZAHL);
 ```
 
 ```php
-$pdfGewuenscht = isset($_POST["pdf"]);      // true oder false
+$pdfGewuenscht = isset($_POST["pdf"]);              // true oder false
 ```
 
-- Nicht angehakt heißt: Der Schlüssel **fehlt** in `$_POST`. Deshalb `isset` und nicht `$_POST["pdf"]`.
-- Kein `required`, sonst muss man sie anhaken.
-- Schon angehakt anzeigen: `checked` ergänzen.
-
-Im Template ausgeben:
-
-```smarty
-{if $bindungGewuenscht}ja{else}nein{/if}
-```
-
----
-
-## Auswahlliste
-
-```html
-<label for="i_format">Papierformat:</label>
-<select name="format" id="i_format" required>
-    <option value="">bitte wählen</option>
-    <option value="a4">A4</option>
-    <option value="a3">A3</option>
-</select>
-```
-
-`value` kommt in PHP an, der Text dazwischen ist nur für den Benutzer. Vorauswahl: `selected` bei einer `option`.
-
-```php
-$format = $_POST["format"];
-switch($format) {
-    case "a4":
-        $preisProSeite = PREIS_A4;
-        break;
-    case "a3":
-        $preisProSeite = PREIS_A3;
-        break;
-    default:
-        $eingabeKorrekt = false;            // Manipulation abfangen
-}
-```
+- Nicht angehakt heißt: Der Schlüssel **fehlt** in `$_POST`. Deshalb `isset`.
+- Kein `required`, sonst muss man sie anhaken. Vorausgewählt: `checked`.
+- Im Template ausgeben: `{if $bindungGewuenscht}ja{else}nein{/if}`
 
 ---
 
 ## Radiobuttons
+
+Alle mit **demselben `name`**, aber eigener `id` und eigenem `value`:
 
 ```html
 <input type="radio" name="team" id="i_klein" value="klein" checked>
@@ -162,58 +219,25 @@ switch($format) {
 <label for="i_gross">groß</label>
 ```
 
-Alle haben **denselben `name`**, aber verschiedene `id` und `value`.
-
 ```php
-$team = isset($_POST["team"]) ? $_POST["team"] : "";   // nichts gewählt = Schlüssel fehlt
+$team = "";                                         // nichts gewählt: Schlüssel fehlt
+if(isset($_POST["team"])) {
+    $team = $_POST["team"];
+}
 ```
 
-Danach mit `switch` und `default` prüfen, wie bei der Auswahlliste.
-
----
-
-## Text
-
-```html
-<label for="i_name">Name:</label>
-<input type="text" name="name" id="i_name" maxlength="30" required>
-```
-
-Nur bestimmte Wörter erlauben: `pattern="klein|mittel|groß" title="klein, mittel oder groß"`.
-Fünfstellige PLZ: `pattern="[0-9]{literal}{5}{/literal}" title="5 Ziffern"`. `{literal}` braucht man nur im Smarty-Template, in einer `.html`-Datei steht einfach `[0-9]{5}`.
-
-```php
-$name = trim($_POST["name"]);
-$eingabeKorrekt = $eingabeKorrekt && $name != "" && mb_strlen($name) <= MAX_LAENGE_NAME;
-$smarty->assign("name", htmlentities($name));    // Text vom Benutzer nie ungeschützt ausgeben
-```
+Danach prüfen wie bei der Auswahlliste, mit `switch` und `default`.
 
 ---
 
 ## Weitere Felder
 
 ```html
-<label for="i_datum">Datum:</label>
-<input type="date" name="datum" id="i_datum" required>     <!-- kommt als 2027-02-15 an -->
-
-<input type="hidden" name="nummer" value="{$nummer}">      <!-- unsichtbar, wird mitgeschickt -->
-
-<button type="submit">Berechnen</button>
+<input type="date" name="datum" id="i_datum" required>          <!-- kommt als 2027-02-15 an -->
+<input type="password" name="passwort" id="i_passwort" required>
+<input type="hidden" name="nummer" value="{$nummer}">           <!-- unsichtbar, trotzdem in PHP prüfen -->
 <button type="reset">Zurücksetzen</button>
 ```
-
----
-
-## Mehrere Prüfungen verbinden
-
-```php
-$eingabeKorrekt = Sicherheit::istZahlImBereich($anzahl, MIN_ANZAHL, MAX_ANZAHL);
-$eingabeKorrekt = $eingabeKorrekt && $name != "" && mb_strlen($name) <= MAX_LAENGE_NAME;
-```
-
-- Nur die **erste** Prüfung hat ein einfaches `=`. Alle weiteren beginnen mit `$eingabeKorrekt && …`, sonst überschreiben sie einen früheren Fehler.
-- Ein `switch` mit `$eingabeKorrekt = false` im `default` kommt **nach** der ersten Prüfung.
-- Erst **nach** allen Prüfungen `if(!$eingabeKorrekt)`, und gerechnet wird nur im `else`.
 
 ---
 
@@ -221,10 +245,14 @@ $eingabeKorrekt = $eingabeKorrekt && $name != "" && mb_strlen($name) <= MAX_LAEN
 
 | Problem | Ursache |
 |---|---|
-| Wert kommt in PHP nicht an | `name` fehlt, nur `id` ist da |
-| `Undefined array key "pdf"` | Checkbox nicht angehakt, `isset` benutzen |
-| Beide Radiobuttons lassen sich anwählen | `name` ist verschieden |
+| `Undefined array key "…"` | `name` fehlt oder ist anders geschrieben. Bei Checkbox und Radio: `isset` vergessen |
+| Nach dem Abschicken wieder das leere Formular | `method="POST"` fehlt |
+| Button tut nichts | steht außerhalb von `<form>` |
+| Auswahlliste ist leer | `assign` für das Array fehlt im GET-Zweig oder der Name ist anders |
+| Liste hat nur einen Eintrag mit dem Namen des Arrays | `$` bei `from=` fehlt |
+| `Undefined variable $kundeArray` nach dem Abschicken | Array steht im GET-Zweig statt vor dem `if` |
+| Alle Radiobuttons lassen sich anwählen | `name` ist verschieden |
 | Klick auf die Beschriftung tut nichts | `for` und `id` sind verschieden |
-| Formularprüfung in PHP testen | kurz `novalidate` ins `<form>` schreiben |
+| CSS fehlt | Pfad passt nicht. In der `Klausur_Vorlage` ist es `css/formular.css` |
 
-Vollständiges Beispiel mit Zahl, Auswahlliste und Checkbox: `Kapitel8/Loesungen/Aufgabe_8_5_copyshop/`. Text und Radiobuttons: `Kapitel3/`.
+**PHP-Prüfung testen:** kurz `novalidate` ins `<form>` schreiben, dann leer, 0, negativ und zu groß abschicken.
