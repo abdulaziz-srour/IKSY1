@@ -1,20 +1,26 @@
 <?php
     require_once("./includes/startTemplate.inc.php");
     
-    $smarty->assign("PHP_SELF", $_SERVER['PHP_SELF']);
     //Kundennummer - Name
     $kundeArray=array("00328"=>"Schneider", "34223"=>"Meier", "3543"=>"Schmidt");
     //Kundennummer - Stadt
     $stadtArray=array("3543"=>"Essen", "00328"=>"Bochum", "34223"=>"Herne");
     
-    asort($kundeArray);
-    $smarty->assign("kundeArray", $kundeArray);
-    $smarty->assign("stadtArray", $stadtArray);
-    $kunde = $_POST["kunde"];
-    if(isset($kundeArray[$kunde])) {
-        $smarty->assign("ausgabeText", "Der Kunde {$kundeArray[$kunde]} wohnt in {$stadtArray[$kunde]}");
+    $PHP_SELF = $_SERVER['PHP_SELF'];
+    $REQUEST_METHOD = $_SERVER['REQUEST_METHOD'];
+    
+    if($REQUEST_METHOD != "POST") {
+        $smarty -> assign("PHP_SELF", $PHP_SELF);
+        asort($kundeArray);
+        $smarty->assign("kundeArray", $kundeArray);
     } else {
-        $smarty->assign("ausgabeText", "Unzulässige Eingabe");
+        $kunde = $_POST["kunde"];
+        if(isset($kundeArray[$kunde])) {
+            $smarty->assign("ausgabeText", "Der Kunde {$kundeArray[$kunde]} wohnt in {$stadtArray[$kunde]}");
+        } else {
+            $smarty->assign("fehler", true);
+        }
     }
+    
     $smarty->display('loesung.tpl');
 ?>
