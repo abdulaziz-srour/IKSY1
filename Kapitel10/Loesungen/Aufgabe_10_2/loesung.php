@@ -7,8 +7,8 @@
     define("MIN_EIGENKAPITAL", 0);
     
     require_once("./includes/startTemplate.inc.php");
-    require_once("./includes/darlehenFunktionen.inc.php");
-    require_once("./includes/pruefFunktionen.inc.php");
+    require_once("./klassen/Darlehen.inc.php");
+    require_once("./klassen/Sicherheit.inc.php");
     
     $PHP_SELF = $_SERVER['PHP_SELF'];
     $REQUEST_METHOD = $_SERVER['REQUEST_METHOD'];
@@ -21,21 +21,21 @@
         $immobilienpreis = $_POST["immobilienpreis"];
         $eigenkapital = $_POST["eigenkapital"];
         
-        $eingabeKorrekt = istZahlAbMinimum($immobilienpreis, MIN_IMMOBILIENPREIS);
-        $eingabeKorrekt = $eingabeKorrekt && istZahlImBereich($eigenkapital, MIN_EIGENKAPITAL, $immobilienpreis);
+        $eingabeKorrekt = Sicherheit::istZahlAbMinimum($immobilienpreis, MIN_IMMOBILIENPREIS);
+        $eingabeKorrekt = $eingabeKorrekt && Sicherheit::istZahlImBereich($eigenkapital, MIN_EIGENKAPITAL, $immobilienpreis);
         
         if(!$eingabeKorrekt) {
             $smarty->assign("fehler", true);
         } else {
-            $eigenkapitalquote = berechneEigenkapitalquote($eigenkapital, $immobilienpreis);
+            $eigenkapitalquote = Darlehen::berechneEigenkapitalquote($eigenkapital, $immobilienpreis);
             
             if($eigenkapitalquote < EIGENKAPITAL_MINDESTQUOTE) {
                 $smarty->assign("eigenkapitalquoteZuGering", true);
                 $smarty->assign("eigenkapitalquote", $eigenkapitalquote);
                 $smarty->assign("eigenkapitalMindestquote", EIGENKAPITAL_MINDESTQUOTE);
             } else {
-                $darlehensbetrag = berechneDarlehensbetrag($immobilienpreis, $eigenkapital);
-                $monatlicheBelastung = berechneMonatlicheBelastung($darlehensbetrag, ZINSSATZ_PROZENT, TILGUNG_PROZENT);
+                $darlehensbetrag = Darlehen::berechneDarlehensbetrag($immobilienpreis, $eigenkapital);
+                $monatlicheBelastung = Darlehen::berechneMonatlicheBelastung($darlehensbetrag, ZINSSATZ_PROZENT, TILGUNG_PROZENT);
                 
                 $smarty->assign("immobilienpreis", $immobilienpreis);
                 $smarty->assign("eigenkapital", $eigenkapital);
