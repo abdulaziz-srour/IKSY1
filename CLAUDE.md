@@ -18,7 +18,7 @@ Inhalt: [Regeln für Claude](#1-regeln-für-claude) · [Klausur](#2-klausur) · 
 
 ### So arbeiten wir
 
-- Sprache: Deutsch, einfach und direkt. Java ist bekannt, Vergleiche damit helfen.
+- Sprache: Deutsch, einfach und direkt. Java ist bekannt, Vergleiche damit helfen. SQL ist aus dem Modul Datenbanken bekannt (**PostgreSQL**, mit `join`), also nur Unterschiede zu MySQL erklären.
 - **Ein Thread pro Kapitel.** Jedes Kapitel bekommt eine Datei `KapitelX/Kapitel_XX_*.md` im Stil der bisherigen: Vorbereitung, Fehler in den Unterlagen, Teile zum Lernen, Aufgaben mit Testwerten, Spickzettel, Fehlermeldungen.
 - **Aufgaben durchnummerieren** (10.1, 10.2, 10.3 …) in der Reihenfolge, in der sie gemacht werden. Der Ordner trägt dieselbe Nummer (`Aufgabe_10_1`). Weicht die Nummer im Skript ab, steht sie direkt darunter.
 - Vorlesungsbeispiele, Startordner und Kapitel-Datei auf GitHub bringen, damit in der VM nur noch `git pull` nötig ist.
@@ -26,7 +26,7 @@ Inhalt: [Regeln für Claude](#1-regeln-für-claude) · [Klausur](#2-klausur) · 
 - Klausuraufgaben **wörtlich wie in der Klausur** und ohne Zusatzhilfen. Alle nötigen Daten (Auswahlwerte, Screenshots, Testwerte) direkt in die Datei, nicht nur ein Verweis.
 - Im Spickzettel steht nur, was im Kapitel wirklich vorkam. Kurz, aber mit allem, was man zum Thema braucht, damit man nicht in mehreren Dateien suchen muss.
 - **Musterlösung erst nach dem eigenen Versuch.** Bei „fertig“: Dateien lesen, mit den Testwerten laufen lassen (auch leer, 0, negativ, zu groß), dann korrigieren. Fehler, die Punkte kosten, zuerst, reine Optik zuletzt.
-- **Im Code nur, was in Skript oder Vorlesung vorkam** (`nl2br` und `htmlentities` stehen erst in Kapitel 13). Anderes höchstens als Tipp nennen und dazusagen, dass es nicht aus der Vorlesung ist.
+- **Im Code nur, was in Skript oder Vorlesung vorkam** (`nl2br` und `htmlentities` stehen erst in Kapitel 13). Ausnahme: `join` darf benutzt werden. Anderes höchstens als Tipp nennen und dazusagen, dass es nicht aus der Vorlesung ist.
 - Behauptungen über PHP, Smarty und TCPDF vorher testen.
 - Auf dem Rechner des Nutzers nur im Kursordner und im Projekt `IKSY1` etwas ändern.
 
