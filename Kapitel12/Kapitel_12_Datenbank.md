@@ -201,17 +201,43 @@ $raumName = Raum::holeNameVonNummer($link, $raumNr);
 
 Dozenten-Tipp 4: „Datenbankergebnisse passend auslesen“. Das ist die wichtigste Tabelle des Kapitels. Die Beispiele laufen in `db_beispiele/db_beispiele.php`:
 
-| Ich brauche | Funktion | Ergebnis | Zugriff |
-|---|---|---|---|
-| **einen Wert** | `getFirstFieldOfResult` | `10` | `$rabatt` |
-| **eine Zeile** | `getHashFromFirstRow` | `[KundeNr => 2, Name => Meier, Rabatt => 10]` | `$kunde["Name"]` |
-| **Liste Nummer → Name** (Auswahlliste) | `getHash` | `[1 => Mustermann, 2 => Meier]` | `$kunden[2]` |
-| **mehrere Zeilen und Spalten** (Tabelle) | `getAssociativeResultArray` | `[0 => [KundeNr => 1, …], 1 => […]]` | `$kunden[0]["Name"]` |
-| **nichts**, nur ausführen (`insert`) | `executeQuery` | | |
+| Was kommt heraus? | Funktion | Spalten im `Select` |
+|---|---|---|
+| **ein Wert** | `getFirstFieldOfResult` | 1 |
+| **eine Zeile** | `getHashFromFirstRow` | beliebig viele |
+| **mehrere Zeilen** | `getAssociativeResultArray` | beliebig viele |
+| **mehrere Zeilen, nur Nummer → Name** (Auswahlliste) | `getHash` | genau 2, Nummer zuerst |
+| **nichts** (`insert`) | `executeQuery` | |
 
+So sehen die Ergebnisse aus:
+
+```php
+// Select Rabatt from Kunde where Name = 'Meier'
+$rabatt = DbFunctions::getFirstFieldOfResult($link, $query);
+// 10
+// Zugriff: $rabatt
+
+// Select KundeNr, Name, Rabatt from Kunde where Name = 'Meier'
+$kunde = DbFunctions::getHashFromFirstRow($link, $query);
+// ["KundeNr" => 2, "Name" => "Meier", "Rabatt" => 10]
+// Zugriff: $kunde["Name"]
+
+// Select KundeNr, Name, Rabatt from Kunde
+$kunden = DbFunctions::getAssociativeResultArray($link, $query);
+// [0 => ["KundeNr" => 1, "Name" => "Mustermann", "Rabatt" => 20],
+//  1 => ["KundeNr" => 2, "Name" => "Meier", "Rabatt" => 10]]
+// Zugriff: $kunden[1]["Name"], also $kunden[Zeile][Spalte]
+
+// Select KundeNr, Name from Kunde
+$namen = DbFunctions::getHash($link, $query);
+// [1 => "Mustermann", 2 => "Meier"]
+// Zugriff: $namen[2]
+```
+
+- Es zählt, was im `Select` steht, nicht wie viele Spalten die Tabelle hat.
+- `getHashFromFirstRow` klingt wie `getHash`, liefert aber nur **eine** Zeile.
 - **Alle vier geben `null` zurück, wenn nichts gefunden wurde.** Deshalb immer mit `is_null($ergebnis)` prüfen, bevor du es benutzt.
 - Die Schlüssel heißen genau wie die Spalten im `Select`, mit derselben Groß-/Kleinschreibung. Mit `as` zählt der neue Name.
-- `getHash` braucht genau zwei Spalten, die Nummer zuerst.
 - Aus der Datenbank kommt alles als String, auch Zahlen. Zum Rechnen ist das egal.
 
 ### Mehrere Zeilen im Template ausgeben
