@@ -270,8 +270,7 @@ Nicht blind abschreiben:
 
 | Kapitel | Stand |
 |---|---|
-| 1 bis 10 | fertig |
-| 11 Arrays, Session | 11.1 und 11.2 fertig, 11.3 offen |
+| 1 bis 11 | fertig |
 | 12 Datenbank | offen, für die Klausur am wichtigsten |
 | 13 XSS, CSRF | offen |
 | 14 Diagramme, QR-Codes | offen |
