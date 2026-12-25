@@ -272,6 +272,7 @@ Nicht blind abschreiben:
 - **`IKSYVorlesung` und `wiInf_Projekt`:** Keine `.sql` in den Kursdateien, beide sind in `Kapitel12/sql/` nachgebaut (Daten der Projekte ausgedacht).
 - **Probeklausur 1:** `loesung.php` bindet `fpdf.php` ein, benutzt aber `TCPDF`. Zeile löschen (Regel 11 in Abschnitt 2).
 - **`DbFunctions`** in Probeklausur 1 und `Uebung/Loesungen` verbindet sich mit dem Hochschulserver `pav050`. Auf dem eigenen Rechner die `localhost`-Zeile aktivieren.
+- **Probeklausur 6:** als einzige ohne `.sql`. Die Datenbank `wiInf_Klemmbausteine` liegt nur auf `pav050`, erreichbar im Hochschulnetz oder per VPN. Vorher einmal per VPN in phpMyAdmin exportieren und lokal importieren.
 - **Probeklausur 2:** Eine Klasse heißt durch einen Tippfehler `Umzugsebuehren`.
 
 ---
