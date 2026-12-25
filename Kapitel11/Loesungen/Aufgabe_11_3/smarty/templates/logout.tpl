@@ -7,5 +7,6 @@
 </head>
 <body>
 	<h2>Abgemeldet</h2>
+	<p>{$ausgabeText}</p>
 </body>
 </html>
