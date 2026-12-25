@@ -1,8 +1,8 @@
 <?php
-    require_once("./includes/startTemplate.inc.php");
-    
     define("BENUTZERNAME", "admin");
     define("PASSWORT", "12345678");
+    
+    require_once("./includes/startTemplate.inc.php");
     
     session_start();
     

@@ -3,8 +3,6 @@
     
     session_start();
     
-    $PHP_SELF = $_SERVER['PHP_SELF'];
-    
     if(isset($_SESSION["angemeldet"])) {
         $smarty->assign("sessionId", session_id());
     } else {

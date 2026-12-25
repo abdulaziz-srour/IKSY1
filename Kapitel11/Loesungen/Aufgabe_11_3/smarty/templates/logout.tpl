@@ -8,5 +8,6 @@
 <body>
 	<h2>Abgemeldet</h2>
 	<p>{$ausgabeText}</p>
+	<a href="login.php">Zum Login</a>
 </body>
 </html>
