@@ -3,7 +3,6 @@
 
     require_once("./includes/startTemplate.inc.php");
     require_once("./klassen/DbFunctions.inc.php");
-    require_once("./klassen/Sicherheit.inc.php");
     require_once("./klassen/Projekt.inc.php");
     require_once("./klassen/Projektart.inc.php");
     
@@ -12,15 +11,20 @@
         $smarty->assign("maxLaengeBezeichnung", MAX_LAENGE_BEZEICHNUNG);
     } else {
         $link = DbFunctions::connectWithDatabase();  
-        $projektartbezeichnung = DbFunctions::escape($link, trim($_POST["projektartbezeichnung"]));
+        $projektartbezeichnung = $_POST["projektartbezeichnung"];
         $eingabeKorrekt = $projektartbezeichnung != "" && mb_strlen($projektartbezeichnung) <= MAX_LAENGE_BEZEICHNUNG;
         
         if(!$eingabeKorrekt) {
             $smarty->assign("falscheEingabe", true);
         }
         else {
+            $projektartbezeichnung = DbFunctions::escape($link, trim($_POST["projektartbezeichnung"]));
             $projektartNr = Projektart::getProjektartNrByBezeichnung($link, $projektartbezeichnung);                    // 3. holen
             
+            if(is_null($projektartNr)) {                                               // 4. gefunden?
+                $smarty->assign("keinProjektartNr", true);
+            }
+            else {
             $projekte = Projekt::getProjektByProjektartNr($link, $projektartNr["ProjektartNr"]);
             if(is_null($projektartNr)) {                                               // 4. gefunden?
                 $smarty->assign("keinProjekt", true);
@@ -34,6 +38,7 @@
                 }
                 $smarty->assign("projekte", $projekte);
                 $smarty->assign("summe_aufwandtage", $summeAufwandTage);
+            }
             }
         }
     }
