@@ -24,14 +24,14 @@
 	            <table>
 				    <tr>
 				    	<th>ProjektNr</th>
-				    	<th>Bezeichnung</th>
-				    	<th>ProjektartNr</th>
-				    	<th>AufwandTage</th>
+				    	<th>Projektbezeichnung</th>
+				    	<th>Projektartbezeichnung</th>
+				    	<th>Aufwand in Personentagen</th>
 				    </tr>
 				        <tr>
 				            <td>{$projektNr}</td>
-				            <td>{$projektBezeichnung}</td>
-				            <td>{$projektProjektartNr}</td>
+				            <td>{$projektbezeichnung}</td>
+				            <td>{$projektartbezeichnung}</td>
 				            <td>{$projektAufwandTage}</td>
 				        </tr>
 				</table>

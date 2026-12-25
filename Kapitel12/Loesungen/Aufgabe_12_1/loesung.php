@@ -20,9 +20,9 @@
                 $smarty->assign("keinProjekt", true);
             } else {
                 $smarty->assign("projektNr", $projektNr);
-                $smarty->assign("projektBezeichnung", htmlentities($projekt["Bezeichnung"]));
-                $smarty->assign("projektProjektartNr", htmlentities($projekt["ProjektartNr"]));
-                $smarty->assign("projektAufwandTage", htmlentities($projekt["AufwandTage"]));
+                $smarty->assign("projektbezeichnung", htmlentities($projekt["Projektbezeichnung"]));
+                $smarty->assign("projektartbezeichnung", htmlentities($projekt["Projektartbezeichnung"]));
+                $smarty->assign("projektAufwandTage", $projekt["AufwandTage"]);
             }
         }
     }
