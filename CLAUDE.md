@@ -294,7 +294,7 @@ Nicht blind abschreiben:
 | Kapitel | Stand |
 |---|---|
 | 1 bis 11 | fertig |
-| 12 Datenbank | vorbereitet, Aufgaben 12.1 bis 12.3 offen. Für die Klausur am wichtigsten |
+| 12 Datenbank | Aufgaben 12.1 und 12.2 fertig, 12.3 offen. Für die Klausur am wichtigsten |
 | 13 XSS, CSRF | offen |
 | 14 Diagramme, QR-Codes | offen |
 | 15 JavaScript | entfällt |

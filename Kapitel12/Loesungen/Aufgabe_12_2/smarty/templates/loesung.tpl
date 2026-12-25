@@ -19,7 +19,7 @@
             <p>Ungültige Eingabe.</p>
         {else}
         	{if isset($keinProjektartNr)}
-            	<p>Kein Projektart gefunden.</p>
+            	<p>Keine Projektart gefunden.</p>
         	{else}
 	        	{if isset($keinProjekt)}
 		            <p>Kein Projekt gefunden.</p>
