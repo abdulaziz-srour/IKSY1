@@ -23,7 +23,7 @@
             $kundenNachname = $kundeArray[$kunde];
             $kundenVorname = $kundeArray2[$kundenNachname];
             $kundenName = $kundenVorname . " " . $kundenNachname;
-            $smarty->assign("ausgabeText", "Der Kunde $kundenName wohnt in {$stadtArray[$kunde]}");
+            $smarty->assign("ausgabeText", "Der Kunde $kundenName wohnt in {$stadtArray[$kunde]}.");
         } else {
             $smarty->assign("fehler", true);
         }
