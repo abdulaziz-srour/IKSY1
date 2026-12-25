@@ -280,10 +280,10 @@ Nicht blind abschreiben:
 - **Skript 11.1:** Semikolon hinter `$stadtArray=array(...)` fehlt. Skript S. 128: `echo "</pre>` ohne Abschluss.
 - **Musterlösung 11.1/11.2:** prüft die Auswahl nicht. **11.3:** Zugangsdaten ohne Konstanten.
 - **Musterlösung 12.1:** Warnungen bei unbekannter Projektnummer, `htmlentities` fehlt.
-- **`IKSYVorlesung` und `wiInf_Projekt`:** Keine `.sql` in den Kursdateien, beide sind in `Kapitel12/sql/` nachgebaut (Daten der Projekte ausgedacht).
+- **`IKSYVorlesung` und `wiInf_Projekt`:** Keine `.sql` in den Kursdateien. In `Kapitel12/sql/` liegen die Tabellen vom Hochschulserver, dazu zwei Testprojekte und nachgebaute Benutzer.
 - **Probeklausur 1:** `loesung.php` bindet `fpdf.php` ein, benutzt aber `TCPDF`. Zeile löschen (Regel 11 in Abschnitt 2).
 - **`DbFunctions`** in Probeklausur 1 und `Uebung/Loesungen` verbindet sich mit dem Hochschulserver `pav050`. Auf dem eigenen Rechner die `localhost`-Zeile aktivieren.
-- **Probeklausur 6:** als einzige ohne `.sql`. Die Datenbank `wiInf_Klemmbausteine` liegt nur auf `pav050`, erreichbar im Hochschulnetz oder per VPN. Vorher einmal per VPN in phpMyAdmin exportieren und lokal importieren.
+- **Probeklausur 6:** als einzige ohne `.sql`. Die Datenbank `wiInf_Klemmbausteine` liegt nur auf `pav050`, erreichbar im Hochschulnetz oder per VPN. Der Export liegt auf Google Drive, einfach lokal importieren.
 - **Probeklausur 2:** Eine Klasse heißt durch einen Tippfehler `Umzugsebuehren`.
 
 ---
@@ -301,5 +301,7 @@ Nicht blind abschreiben:
 **Danach:** Probeklausur 1 (Copy-Shop mit Datenbank, PDF, XSS und CSRF, seit 22.12.2026 auf Sciebo), dann Probeklausur 2. Der Dozent empfiehlt, die Lösungen zu 12.1 und 13.1 als Vorlage für alle weiteren Aufgaben zu nehmen. Die Probeklausuren 3 bis 7 bleiben als Generalprobe unter Zeitdruck bis kurz vor der Klausur liegen.
 
 **Kursdateien:** zuletzt am 24.12.2026 mit Moodle und Sciebo abgeglichen. Google Drive ist auf diesem Stand. Claude kann in Drive nur Dateien ersetzen, die Claude selbst hochgeladen hat. Ältere löscht der Nutzer vorher selbst.
+
+**Alle Datenbanken von `pav050`** (Export vom 25.12.2026) liegen auf Google Drive im Kursordner unter `Datenbanken_vom_Hochschulserver_pav050`, auch die für Aufgabe 14.4 (`wiInf_PersonenDB`). Nur geprüfte Teile auf GitHub bringen, manche Tabellen enthalten Namen.
 
 **`Klausur_Vorlage` kann schon:** GET/POST-Gerüst, Prüfung, Fehler- und Ergebnisanzeige, Klassen (`Sicherheit`, `Berechnung`, `PdfAusgabe`), PDF per Checkbox. **Kommt noch:** Datenbank (Aufgabe 12.3), CSRF und XSS (13), Diagramm (14).

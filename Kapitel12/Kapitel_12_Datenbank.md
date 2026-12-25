@@ -40,12 +40,12 @@ So gehst du vor: Erst die Vorbereitung, dann Teil A bis E lesen und die „Selbs
 
    Die Datenbank legt jede Datei selbst an. Du kannst sie jederzeit neu importieren, dann ist alles wieder wie am Anfang.
 4. In Eclipse `IKSY1` markieren, **F5**.
-5. Test: `http://localhost/iks/Kapitel12/Vorlesungsmaterialien/datenbankZugriffRaum.php` zeigt eine Tabelle mit 37 Räumen.
+5. Test: `http://localhost/iks/Kapitel12/Vorlesungsmaterialien/datenbankZugriffRaum.php` zeigt eine Tabelle mit 42 Räumen.
 
 **Was an den Dateien anders ist als beim Prof:**
 
 - Seine Beispiele verbinden sich mit dem Hochschulserver `pav050`. Hier steht überall `localhost`, also deine eigene Datenbank.
-- Zu `IKSYVorlesung` und `wiInf_Projekt` gibt es in den Kursdateien keine `.sql`-Datei. Ich habe beide **nachgebaut**: Tabellen und Spalten nach Skript und Musterlösung, die Räume stehen so im Skript. Projekte und Passwörter sind ausgedacht.
+- `wiInf_Projekt` und `IKSYVorlesung` stammen **vom Hochschulserver** (Export vom 25.12.2026), in den Kursdateien fehlen sie. In `wiInf_Projekt` habe ich zwei Projekte (5 und 6) und die Projektart `Let's Learn` zum Testen ergänzt. Die Tabelle `User` ist nachgebaut, weil die echten Passwörter unbekannt sind. Einträge anderer Studierender sind entfernt.
 - `IKSYVorlesung` heißt hier `wiInf_IKSYVorlesung`, weil dein Benutzer `wiInf` nur Datenbanken benutzen darf, die mit `wiInf_` anfangen.
 
 Was schon da ist:
@@ -119,7 +119,7 @@ and Projekt.ProjektNr = 1
 
 - Gibt es eine Spalte in beiden Tabellen, gehört der Tabellenname davor. Sonst: `Column 'Bezeichnung' in field list is ambiguous`.
 - **`as` ist hier Pflicht.** Ohne `as` heißen beide Spalten `Bezeichnung`, und im PHP-Array bleibt nur die zweite übrig, ohne Meldung.
-- Vergisst du die erste `where`-Zeile, wird jedes Projekt mit jeder Projektart kombiniert: 28 Zeilen statt 7.
+- Vergisst du die erste `where`-Zeile, wird jedes Projekt mit jeder Projektart kombiniert: 18 Zeilen statt 6.
 
 **Jede Abfrage zuerst in phpMyAdmin testen** (Datenbank anklicken, Reiter **SQL**). Klappt sie dort, kopierst du sie nach PHP und ersetzt den festen Wert durch die Variable.
 
@@ -281,7 +281,7 @@ Benutzer in der Übungsdatenbank: `admin` / `admin123`, `Meyer` / `frank123`, `S
 | Datei | Eingabe | Ausgabe |
 |---|---|---|
 | `raumname.php` | `5` | AW 1-39 |
-| `raumnameFalsch.php` | `99 or 1 = 1` | AW 01-36, der Angriff klappt |
+| `raumnameFalsch.php` | `99 or 1 = 1` | AW 01-36 DV, der Angriff klappt |
 | `raumnameFalsch.php` | `abc` | Absturz: `Unknown column 'abc'` |
 | `anmeldungFalsch.php` | `egal' or 1 = 1 #` / `egal` | „Sie sind angemeldet“, der Angriff klappt |
 | `anmeldungBesser.php` | dasselbe | abgewiesen |
@@ -346,9 +346,9 @@ Testwerte:
 
 | Eingabe | Ausgabe |
 |---|---|
-| `1` | Webshop für Fahrräder, Softwareentwicklung, 25 Personentage |
-| `6` | Umzug \<b>Rechenzentrum\</b>, Beratung, 15 Personentage (Tags sichtbar, **nichts fett**) |
-| `7` | Git für Einsteiger, Let's Learn, 3 Personentage |
+| `1` | Restrukturierung der Website, Entwicklungsprojekt, 25 Personentage |
+| `5` | Umzug \<b>Rechenzentrum\</b>, Marketingprojekt, 15 Personentage (Tags sichtbar, **nichts fett**) |
+| `6` | Git für Einsteiger, Let's Learn, 3 Personentage |
 | `99` | Hinweis, dass es das Projekt nicht gibt, **keine Warnung** |
 | leer, `0`, `-1` | Browser weist ab |
 | leer, `0`, `-1`, mit `novalidate` | **Unzulässige Eingabe** |
@@ -375,10 +375,10 @@ Aufruf: `http://localhost/iks/Kapitel12/Loesungen/Aufgabe_12_2/loesung.php`
 
 | Eingabe | Ausgabe |
 |---|---|
-| `Softwareentwicklung` | Projekte 1 und 4, gesamt **35** Personentage |
-| `Beratung` | Projekte 2, 5 und 6, gesamt **64**, nichts fett |
-| `beratung` | dasselbe, die Datenbank achtet hier nicht auf Groß-/Kleinschreibung |
-| `Let's Learn` | Projekt 7, gesamt **3**, kein Absturz und kein `\` in der Ausgabe |
+| `Entwicklungsprojekt` | Projekte 1 und 4, gesamt **30** Personentage |
+| `Marketingprojekt` | Projekte 2, 3 und 5, gesamt **29**, nichts fett |
+| `marketingprojekt` | dasselbe, die Datenbank achtet hier nicht auf Groß-/Kleinschreibung |
+| `Let's Learn` | Projekt 6, gesamt **3**, kein Absturz und kein `\` in der Ausgabe |
 | `Marketing` | Hinweis: keine Projekte gefunden |
 | `x' or 1 = 1 #` | Hinweis: keine Projekte gefunden |
 | leer oder nur Leerzeichen, mit `novalidate` | **Unzulässige Eingabe** |
@@ -393,15 +393,15 @@ Bau die Datenbank in deine Vorlage ein, damit du in der Klausur nur noch Namen �
 2. In `Projekt` eine Funktion ergänzen, die alle Projekte als Nummer → Bezeichnung zurückgibt.
 3. Im Formular eine Auswahlliste **Projekt** ergänzen, gefüllt aus der Datenbank. Aufbau wie in 11.1, nur kommt das Array jetzt aus der Datenbank.
 4. In PHP prüfen, ob es das gewählte Projekt gibt.
-5. Der Ergebnissatz heißt jetzt: `Projekt Kassen-App: Das Ergebnis ist 10.` Er soll auf der Webseite und im PDF richtig erscheinen.
+5. Der Ergebnissatz heißt jetzt: `Projekt Marktanalyse: Das Ergebnis ist 10.` Er soll auf der Webseite und im PDF richtig erscheinen.
 
 Aufruf: `http://localhost/iks/Klausur_Vorlage/loesung.php`
 
 | Projekt | Zahl | Ausgabe |
 |---|---|---|
-| Liste aufklappen | | sieben Projekte, bei Nummer 6 sind die Tags sichtbar |
-| Webshop für Fahrräder | `5` | **Projekt Webshop für Fahrräder: Das Ergebnis ist 10.** |
-| Webshop für Fahrräder, als PDF | `5` | derselbe Satz, mit `ü` und `ä`, nicht mit `&uuml;` |
+| Liste aufklappen | | sechs Projekte, bei Nummer 5 sind die Tags sichtbar |
+| Git für Einsteiger | `5` | **Projekt Git für Einsteiger: Das Ergebnis ist 10.** |
+| Git für Einsteiger, als PDF | `5` | derselbe Satz, mit `ü`, nicht mit `&uuml;` |
 | Umzug \<b>Rechenzentrum\</b> | `5` | Tags sichtbar, nichts fett, auch im PDF |
 | nichts gewählt, mit `novalidate` | `5` | **Unzulässige Eingabe** |
 | manipulierter Wert `99` | `5` | **Unzulässige Eingabe**, keine Warnung |
@@ -527,7 +527,7 @@ SQL-Fehler kommen immer als `Fatal error: Uncaught mysqli_sql_exception: …`. W
 | `getaddrinfo for pav050… failed` | noch der Hochschulserver eingetragen, `localhost` nehmen |
 | `Connection refused` oder `No such file or directory` | MySQL läuft nicht: `sudo systemctl start mysql` |
 | `Table '….projekt' doesn't exist` | Groß-/Kleinschreibung: Die Tabelle heißt `Projekt` |
-| `Unknown column 'Beratung' in 'where clause'` | Apostrophe um den Text fehlen |
+| `Unknown column 'Marketingprojekt' in 'where clause'` | Apostrophe um den Text fehlen |
 | `Unknown column 'Name' in 'field list'` | Spalte heißt anders, in phpMyAdmin nachsehen |
 | `Column '…' in field list is ambiguous` | Spalte gibt es in beiden Tabellen: Tabellenname davor |
 | `You have an error in your SQL syntax … near ''` | Variable ist leer, also vor der Prüfung abgefragt |
