@@ -11,34 +11,34 @@
         $smarty->assign("maxLaengeBezeichnung", MAX_LAENGE_BEZEICHNUNG);
     } else {
         $link = DbFunctions::connectWithDatabase();  
-        $projektartbezeichnung = $_POST["projektartbezeichnung"];
+        $projektartbezeichnung = trim($_POST["projektartbezeichnung"]);
         $eingabeKorrekt = $projektartbezeichnung != "" && mb_strlen($projektartbezeichnung) <= MAX_LAENGE_BEZEICHNUNG;
         
         if(!$eingabeKorrekt) {
             $smarty->assign("falscheEingabe", true);
         }
         else {
-            $projektartbezeichnung = DbFunctions::escape($link, trim($_POST["projektartbezeichnung"]));
+            $projektartbezeichnung = DbFunctions::escape($link, $projektartbezeichnung);
             $projektartNr = Projektart::getProjektartNrByBezeichnung($link, $projektartbezeichnung);                    // 3. holen
             
             if(is_null($projektartNr)) {                                               // 4. gefunden?
                 $smarty->assign("keinProjektartNr", true);
             }
             else {
-            $projekte = Projekt::getProjektByProjektartNr($link, $projektartNr["ProjektartNr"]);
-            if(is_null($projektartNr)) {                                               // 4. gefunden?
-                $smarty->assign("keinProjekt", true);
-            } else {
-                $summeAufwandTage = 0;
-                foreach($projekte As $index => $projekt) {
-                    $projekte[$index]["ProjektNr"] = htmlentities($projekt["ProjektNr"]);
-                    $projekte[$index]["Bezeichnung"] = htmlentities($projekt["Bezeichnung"]);
-                    $projekte[$index]["AufwandTage"] = htmlentities($projekt["AufwandTage"]);
-                    $summeAufwandTage += $projekt["AufwandTage"];
+                $projekte = Projekt::getProjektByProjektartNr($link, $projektartNr["ProjektartNr"]);
+                if(is_null($projekte)) {                                               // 4. gefunden?
+                    $smarty->assign("keinProjekt", true);
+                } else {
+                    $summeAufwandTage = 0;
+                    foreach($projekte As $index => $projekt) {
+                        $projekte[$index]["ProjektNr"] = htmlentities($projekt["ProjektNr"]);
+                        $projekte[$index]["Bezeichnung"] = htmlentities($projekt["Bezeichnung"]);
+                        $projekte[$index]["AufwandTage"] = htmlentities($projekt["AufwandTage"]);
+                        $summeAufwandTage += $projekt["AufwandTage"];
+                    }
+                    $smarty->assign("projekte", $projekte);
+                    $smarty->assign("summe_aufwandtage", $summeAufwandTage);
                 }
-                $smarty->assign("projekte", $projekte);
-                $smarty->assign("summe_aufwandtage", $summeAufwandTage);
-            }
             }
         }
     }

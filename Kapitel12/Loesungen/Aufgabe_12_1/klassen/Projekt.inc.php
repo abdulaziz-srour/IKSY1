@@ -1,6 +1,5 @@
 <?php
     class Projekt
-    // `ProjektNr`, `Bezeichnung`, `ProjektartNr`, `AufwandTage`
     {
         public static function getProjektByNr($link, $projektNr) {
             $query = "SELECT Projekt.ProjektNr, Projekt.Bezeichnung as Projektbezeichnung,
