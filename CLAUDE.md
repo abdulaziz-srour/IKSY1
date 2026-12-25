@@ -101,6 +101,7 @@ Angaben des Dozenten aus Moodle. Sie gehen allem anderen vor.
 **Konstanten und Namen**
 - Alle `define` stehen **ganz oben** in `loesung.php`. Jeder feste Wert aus der Aufgabe wird eine Konstante, auch die „3“ in „ab 3 Tagen“.
 - Der Name nennt nicht den Wert: `RABATT_PROZENT`, nicht `RABATT_10`.
+- Methodennamen dürfen englisch sein (`getProjektByNr`), Fachbegriffe aus der Aufgabe bleiben deutsch. Der Dozent mischt selbst.
 
 **Prüfen und Rechnen**
 - **Erst prüfen, dann rechnen.** Die Rechnung steht im `else` nach der Prüfung, sonst stürzt die Seite bei leerem Feld oder 0 ab.
