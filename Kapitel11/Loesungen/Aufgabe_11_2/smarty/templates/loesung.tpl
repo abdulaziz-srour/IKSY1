@@ -13,7 +13,7 @@
 			<select name="kunde" id="i_kunde" required>
 				<option value="">Bitte auswählen</option>
 				{foreach key=kundennummer item=nachname from=$kundeNachnameArray}
-				    <option value="{$kundennummer}">{$kundeVornameArray[{$nachname}]} {$nachname}</option>
+				    <option value="{$kundennummer}">{$kundeVornameArray[$nachname]} {$nachname}</option>
 				{/foreach}
 			</select>
 			<button type="submit">Abschicken</button>

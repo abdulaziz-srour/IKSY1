@@ -16,7 +16,7 @@
     } else {
         $kunde = $_POST["kunde"];
         if(isset($kundeArray[$kunde])) {
-            $smarty->assign("ausgabeText", "Der Kunde {$kundeArray[$kunde]} wohnt in {$stadtArray[$kunde]}");
+            $smarty->assign("ausgabeText", "Der Kunde {$kundeArray[$kunde]} wohnt in {$stadtArray[$kunde]}.");
         } else {
             $smarty->assign("fehler", true);
         }
