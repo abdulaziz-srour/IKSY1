@@ -73,8 +73,9 @@ Ablauf in der Klausur: [Grundgerüst](#grundgerüst) kopieren, Felder einsetzen,
         $anzahl = $_POST["anzahl"];
         $name = trim($_POST["name"]);
 
-        // 2. prüfen: die erste mit =, alle weiteren mit $eingabeKorrekt && ...
-        $eingabeKorrekt = Sicherheit::istZahlImBereich($anzahl, MIN_ANZAHL, MAX_ANZAHL);
+        // 2. prüfen: mit true starten, jede Prüfung mit $eingabeKorrekt && ...
+        $eingabeKorrekt = true;
+        $eingabeKorrekt = $eingabeKorrekt && Sicherheit::istZahlImBereich($anzahl, MIN_ANZAHL, MAX_ANZAHL);
         $eingabeKorrekt = $eingabeKorrekt && $name != "" && mb_strlen($name) <= MAX_LAENGE_NAME;
 
         // 3. erst nach allen Prüfungen rechnen
@@ -89,7 +90,20 @@ Ablauf in der Klausur: [Grundgerüst](#grundgerüst) kopieren, Felder einsetzen,
 ?>
 ```
 
-Fehlt `$eingabeKorrekt &&` bei einer späteren Prüfung, überschreibt sie einen früheren Fehler.
+**Ein oder mehrere Felder prüfen:**
+
+```php
+// nur ein Feld: direkt zuweisen
+$eingabeKorrekt = $name != "" && mb_strlen($name) <= MAX_LAENGE_NAME;
+
+// mehrere Felder: mit true starten, jede Prüfung kann es auf false setzen
+$eingabeKorrekt = true;
+$eingabeKorrekt = $eingabeKorrekt && $name != "" && mb_strlen($name) <= MAX_LAENGE_NAME;
+$eingabeKorrekt = $eingabeKorrekt && Sicherheit::istZahlImBereich($anzahl, MIN_ANZAHL, MAX_ANZAHL);
+```
+
+- `Undefined variable $eingabeKorrekt`: Die Zeile mit `= true` fehlt. Alle Bausteine unten gehen davon aus, dass sie da ist.
+- Fehlt `$eingabeKorrekt &&` bei einer späteren Prüfung, überschreibt sie einen früheren Fehler.
 
 ---
 
@@ -102,7 +116,7 @@ Fehlt `$eingabeKorrekt &&` bei einer späteren Prüfung, überschreibt sie einen
 
 ```php
 $anzahl = $_POST["anzahl"];
-$eingabeKorrekt = Sicherheit::istZahlImBereich($anzahl, MIN_ANZAHL, MAX_ANZAHL);
+$eingabeKorrekt = $eingabeKorrekt && Sicherheit::istZahlImBereich($anzahl, MIN_ANZAHL, MAX_ANZAHL);
 ```
 
 Kommazahlen erlauben: `step="0.01"` ergänzen. In PHP kommt die Zahl immer mit Punkt an (`2.5`).
