@@ -121,6 +121,27 @@ and Projekt.ProjektNr = 1
 - **`as` ist hier Pflicht.** Ohne `as` heißen beide Spalten `Bezeichnung`, und im PHP-Array bleibt nur die zweite übrig, ohne Meldung.
 - Vergisst du die erste `where`-Zeile, wird jedes Projekt mit jeder Projektart kombiniert: 18 Zeilen statt 6.
 
+**Dasselbe mit `join`**, wie du es aus dem Modul Datenbanken (PostgreSQL) kennst. Das Ergebnis ist gleich, `join` steht aber nicht im Skript:
+
+```sql
+Select Projekt.Bezeichnung as Projektbezeichnung,
+       Projektart.Bezeichnung as Projektartbezeichnung
+from Projekt join Projektart on Projekt.ProjektartNr = Projektart.ProjektartNr
+where Projekt.ProjektNr = 1
+```
+
+**Was in MySQL anders ist als in PostgreSQL:**
+
+| Thema | PostgreSQL | MySQL |
+|---|---|---|
+| Text vergleichen | achtet auf Groß-/Kleinschreibung | achtet hier nicht darauf: `'marketingprojekt'` findet `Marketingprojekt` |
+| `ilike` | gibt es | gibt es nicht, `like` reicht |
+| Texte verbinden | `a \|\| b` | `concat(a, b)`, denn `\|\|` heißt „oder“ |
+| Doppelte Anführungszeichen | für Namen: `"Projekt"` | für Text. Namen in Backticks: `` `Projekt` `` |
+| Tabellennamen | ohne `"` immer klein | unter Linux genau wie angelegt: `projekt` findet `Projekt` nicht |
+| Nummer automatisch | `serial` | `auto_increment` |
+| `full join` | gibt es | gibt es nicht |
+
 **Jede Abfrage zuerst in phpMyAdmin testen** (Datenbank anklicken, Reiter **SQL**). Klappt sie dort, kopierst du sie nach PHP und ersetzt den festen Wert durch die Variable.
 
 ### Selbst ausprobieren
