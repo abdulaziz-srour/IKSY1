@@ -60,6 +60,17 @@ Angaben des Dozenten aus Moodle. Sie gehen allem anderen vor.
 
 > **Schnelltest zu Punkt 11 am Ende der Klausur:** Zu jeder `require_once`-Zeile einer Klasse mit Strg+F nach `Klassenname::` suchen. Kein Treffer und auch kein `new Klassenname`? Zeile löschen.
 
+**Erfahrungen aus früheren Klausuren** (mündlich weitergegeben, nicht vom Dozenten bestätigt, bei Widerspruch gilt Moodle):
+
+- **Aufgabe zuerst ganz lesen und die Selects zählen.** Sonst kam eines vor, einmal waren es zwei. Wer das spät merkt, muss alle Klassen ändern. Unklar ist, ob Auswahllisten oder SQL-Abfragen gemeint waren, also beides üben.
+- **Datum:** wurde vermutlich schon verlangt. Auf die Schreibweise achten (Datenbank `2027-02-01`, Ausgabe `01.02.2027`).
+- **Am wichtigsten ist die Datenbankklasse.** Stimmen die Daten, ist ein Fehler in der Berechnung weniger schlimm.
+- Die erste SQL-Abfrage ist meist leicht, die zweite schwerer. Darauf achten, ob eine Funktion alle Zeilen oder nur einen Wert liefert.
+- Diagramme werden inzwischen verlangt, `foreach` kommt fast immer vor.
+- Zusatzaufgabe für Bonuspunkte, wie in Probeklausur 6 und 7.
+- Die Nachschreibklausur soll der Hauptklausur ähneln. Probeklausur 7 gilt als die schwerste, vor allem die Berechnung.
+- **`localhost` oder `pav050`?** Offen. Die Probeklausuren 1 bis 5 und 7 nennen den eigenen Rechner, nur 6 nennt `pav050`. In `DbFunctions` beide Zeilen stehen lassen und die passende aktivieren.
+
 ---
 
 ## 3. USB-Stick vor der Klausur
