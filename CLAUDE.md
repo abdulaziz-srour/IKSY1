@@ -90,7 +90,7 @@ Angaben des Dozenten aus Moodle. Sie gehen allem anderen vor.
    chmod 777 smarty/templates_c
    ```
 3. `loesung.php` im Browser öffnen, **bevor** die Klausur losgeht.
-4. Die `.sql`-Datei der Aufgabe in phpMyAdmin importieren.
+4. Die `.sql`-Datei der Aufgabe in phpMyAdmin importieren und in `klassen/DbFunctions.inc.php` die Zeile `use wiInf_...` auf diese Datenbank ändern.
 
 **Muss ich TCPDF selbst einbinden?** Nein. `startTemplate.inc.php` lädt `vendor/autoload.php`, und das lädt TCPDF automatisch. Es reicht `new TCPDF()`. Eigene Klassen aus `klassen/` dagegen immer mit `require_once`.
 
@@ -293,8 +293,7 @@ Nicht blind abschreiben:
 
 | Kapitel | Stand |
 |---|---|
-| 1 bis 11 | fertig |
-| 12 Datenbank | Aufgaben 12.1 und 12.2 fertig, 12.3 offen. Für die Klausur am wichtigsten |
+| 1 bis 12 | fertig |
 | 13 XSS, CSRF | offen |
 | 14 Diagramme, QR-Codes | offen |
 | 15 JavaScript | entfällt |
@@ -305,4 +304,4 @@ Nicht blind abschreiben:
 
 **Alle Datenbanken von `pav050`** (Export vom 25.12.2026) liegen auf Google Drive im Kursordner unter `Datenbanken_vom_Hochschulserver_pav050`, auch die für Aufgabe 14.4 (`wiInf_PersonenDB`). Nur geprüfte Teile auf GitHub bringen, manche Tabellen enthalten Namen.
 
-**`Klausur_Vorlage` kann schon:** GET/POST-Gerüst, Prüfung, Fehler- und Ergebnisanzeige, Klassen (`Sicherheit`, `Berechnung`, `PdfAusgabe`), PDF per Checkbox. **Kommt noch:** Datenbank (Aufgabe 12.3), CSRF und XSS (13), Diagramm (14).
+**`Klausur_Vorlage` kann schon:** GET/POST-Gerüst, Prüfung, Fehler- und Ergebnisanzeige, Klassen (`Sicherheit`, `Berechnung`, `PdfAusgabe`), PDF per Checkbox, Datenbank mit Auswahlliste (`DbFunctions`, `Projekt`). **Kommt noch:** CSRF und XSS (13), Diagramm (14).

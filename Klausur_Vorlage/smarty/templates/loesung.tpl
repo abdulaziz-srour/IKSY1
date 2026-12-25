@@ -9,6 +9,14 @@
 	<h2>{$ueberschrift}</h2>
 	{if isset($PHP_SELF)}
 		<form method="POST" action="{$PHP_SELF}">
+			<label for="i_projektnr">Projekt:</label>
+			<select name="projekt_nr" id="i_projektnr" required>
+				<option value="">bitte wählen</option>
+				{foreach key=projektNr item=bezeichnung from=$projekte}
+					<option value="{$projektNr}">{$bezeichnung}</option>
+				{/foreach}
+			</select>
+			
 			<label for="i_zahl">Zahl:</label>
 			<input id="i_zahl" type="number" name="zahl" min="{$minGrenze}" max="{$maxGrenze}" required>
 			
