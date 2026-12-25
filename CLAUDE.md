@@ -106,6 +106,11 @@ Angaben des Dozenten aus Moodle. Sie gehen allem anderen vor.
 - Attribute in Anführungszeichen: `min="{$minGrenze}"`. Die Seite beginnt mit `<!DOCTYPE html>` und `<html lang="de">`.
 - Beträge: `{$betrag|number_format:2:",":"."} €`. Prozentsätze ohne, sonst steht da „19,00 %“.
 
+**Datenbank**
+- Kein SQL in `loesung.php`. Abfragen stehen in einer eigenen Klasse pro Tabelle, die `DbFunctions` benutzt.
+- Zahl prüfen, Text mit `DbFunctions::escape` **und** Apostrophen im SQL, Ausgabe mit `htmlentities` (im PDF ohne).
+- Nichts gefunden heißt `null`: mit `is_null` prüfen, bevor du das Ergebnis benutzt.
+
 **PDF**
 - Den Ergebnistext einmal in `$ausgabeText` bauen und für HTML und PDF benutzen. Bei mehreren Zeilen oder einer Tabelle: im Template einzelne Werte ausgeben, `$ausgabeText` mit `"\n"` nur fürs PDF.
 - Vor dem PDF darf **nichts** ausgegeben werden, auch keine Warnung. Nach `$pdf->Output()` immer `exit()`.
@@ -141,7 +146,7 @@ Danach in Eclipse `F5` auf dem Projekt.
 | Downloads | nur `arm64` / `aarch64` | `x86_64` / `amd64` |
 
 - **Adressen:** Projekt `http://localhost/iks/` (auch `/IKSY1/`), Datenbank `http://localhost/phpmyadmin`. Der Ordner ist `~/eclipse-workspace/IKSY1`.
-- **Datenbank:** Benutzer `wiInf`, das Passwort steht im Skript. Datenbanken heißen `wiInf_...`.
+- **Datenbank:** Benutzer `wiInf`, das Passwort steht im Skript. Datenbanken heißen `wiInf_...`, andere Namen darf der Benutzer nicht anlegen. Die `.sql`-Dateien zu Kapitel 12 liegen in `Kapitel12/sql/`.
 - Keine Funktionen benutzen, die es erst ab PHP 8.4 gibt.
 - **Eclipse 2026-09 nicht auf 2026-12 aktualisieren:** Dort lassen sich keine PHP-Projekte anlegen ([bekannter Fehler](https://github.com/eclipse-pdt/pdt/issues/352)).
 - Rote x in `vendor` und die Warnung zu `minlength` in Eclipse sind harmlos.
@@ -218,6 +223,7 @@ $smarty->display("loesung.tpl");
 | Funktionen | 9 |
 | Klassen, PDF | 10 |
 | Arrays, `foreach`, `asort`, Auswahlliste aus Array, Session | 11 |
+| Datenbank: welche `DbFunctions`-Funktion, SQL, `escape`, SQL-Fehlermeldungen | 12 |
 
 ---
 
@@ -238,6 +244,8 @@ Mehr davon steht am Ende jeder Kapitel-Datei.
 | `Constant … already defined` | `define` steht in einer Funktion |
 | `TCPDF ERROR: Some data has already been output` | Ausgabe oder Warnung vor dem PDF |
 | `Session cannot be started after headers have already been sent` | Ausgabe vor `session_start()` |
+| `Trying to access array offset on null` | Datenbank hat nichts gefunden, vorher `is_null` prüfen |
+| `mysqli_sql_exception: …` | SQL-Fehler, Liste am Ende von Kapitel 12 |
 | `Array to string conversion` | Array mit `echo` ausgegeben, bei `[ ][ ]` im String `{ }` vergessen |
 | `Syntax error in template` | Klammer, `$` oder `{/if}` fehlt, oft kurz vor der gemeldeten Stelle |
 | Wert fehlt, keine Meldung | Name in `assign` und im Template verschieden |
@@ -260,6 +268,8 @@ Nicht blind abschreiben:
 - **Skript 10.3** (bei uns 10.2): `exit()` nach dem PDF fehlt.
 - **Skript 11.1:** Semikolon hinter `$stadtArray=array(...)` fehlt. Skript S. 128: `echo "</pre>` ohne Abschluss.
 - **Musterlösung 11.1/11.2:** prüft die Auswahl nicht. **11.3:** Zugangsdaten ohne Konstanten.
+- **Musterlösung 12.1:** Warnungen bei unbekannter Projektnummer, `htmlentities` fehlt.
+- **`IKSYVorlesung` und `wiInf_Projekt`:** Keine `.sql` in den Kursdateien, beide sind in `Kapitel12/sql/` nachgebaut (Daten der Projekte ausgedacht).
 - **Probeklausur 1:** `loesung.php` bindet `fpdf.php` ein, benutzt aber `TCPDF`. Zeile löschen (Regel 11 in Abschnitt 2).
 - **`DbFunctions`** in Probeklausur 1 und `Uebung/Loesungen` verbindet sich mit dem Hochschulserver `pav050`. Auf dem eigenen Rechner die `localhost`-Zeile aktivieren.
 - **Probeklausur 2:** Eine Klasse heißt durch einen Tippfehler `Umzugsebuehren`.
@@ -271,7 +281,7 @@ Nicht blind abschreiben:
 | Kapitel | Stand |
 |---|---|
 | 1 bis 11 | fertig |
-| 12 Datenbank | offen, für die Klausur am wichtigsten |
+| 12 Datenbank | vorbereitet, Aufgaben 12.1 bis 12.3 offen. Für die Klausur am wichtigsten |
 | 13 XSS, CSRF | offen |
 | 14 Diagramme, QR-Codes | offen |
 | 15 JavaScript | entfällt |
@@ -280,4 +290,4 @@ Nicht blind abschreiben:
 
 **Kursdateien:** zuletzt am 24.12.2026 mit Moodle und Sciebo abgeglichen. Google Drive ist auf diesem Stand. Claude kann in Drive nur Dateien ersetzen, die Claude selbst hochgeladen hat. Ältere löscht der Nutzer vorher selbst.
 
-**`Klausur_Vorlage` kann schon:** GET/POST-Gerüst, Prüfung, Fehler- und Ergebnisanzeige, Klassen (`Sicherheit`, `Berechnung`, `PdfAusgabe`), PDF per Checkbox. **Kommt noch:** Datenbank (12), CSRF und XSS (13), Diagramm (14).
+**`Klausur_Vorlage` kann schon:** GET/POST-Gerüst, Prüfung, Fehler- und Ergebnisanzeige, Klassen (`Sicherheit`, `Berechnung`, `PdfAusgabe`), PDF per Checkbox. **Kommt noch:** Datenbank (Aufgabe 12.3), CSRF und XSS (13), Diagramm (14).
