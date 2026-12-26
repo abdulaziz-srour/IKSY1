@@ -311,6 +311,8 @@ Nicht blind abschreiben:
 
 **Danach:** Probeklausur 1 (Copy-Shop mit Datenbank, PDF, XSS und CSRF, seit 22.12.2026 auf Sciebo), dann Probeklausur 2. Der Dozent empfiehlt, die Lösungen zu 12.1 und 13.1 als Vorlage für alle weiteren Aufgaben zu nehmen. Die Probeklausuren 3 bis 7 bleiben als Generalprobe unter Zeitdruck bis kurz vor der Klausur liegen.
 
+**Ganz am Ende, nach allen Kapiteln:** Das Nachschlagen schneller machen. Die Spickzettel sind über viele Kapitel-Dateien verteilt, das dauert in der Klausur zu lange (Wunsch des Nutzers). Bis dahin nichts umbauen.
+
 **Kursdateien:** zuletzt am 24.12.2026 mit Moodle und Sciebo abgeglichen. Google Drive ist auf diesem Stand. Claude kann in Drive nur Dateien ersetzen, die Claude selbst hochgeladen hat. Ältere löscht der Nutzer vorher selbst.
 
 **Alle Datenbanken von `pav050`** (Export vom 25.12.2026) liegen auf Google Drive im Kursordner unter `Datenbanken_vom_Hochschulserver_pav050`, auch die für Aufgabe 14.4 (`wiInf_PersonenDB`). Nur geprüfte Teile auf GitHub bringen, manche Tabellen enthalten Namen.
