@@ -42,7 +42,6 @@ Angaben des Dozenten aus Moodle. Sie gehen allem anderen vor.
 - Erlaubt: alles auf Papier (Skript, Übungen, Spickzettel) und ein Taschenrechner, der nicht kommunizieren kann.
 - Aufbau wie die Probeklausuren 1 bis 7: **eine kleine Web-App** mit Formular, Prüfung, eigenen Klassen, Datenbank, Smarty und PDF, oft mit Diagramm.
 - **JavaScript kommt nicht dran** (Kapitel 15 entfällt).
-
 - **In allen sieben Probeklausuren steht:** „Sichern Sie die Ausgabe gegen XSS und CSRF ab!“ Also gehören `htmlentities` und das CSRF-Token in jede Lösung (Kapitel 13).
 
 **Worauf der Dozent achtet:**
@@ -235,7 +234,9 @@ $smarty->display("loesung.tpl");
 | **Farben** (Name, RGB für TCPDF, Hexcode) | `Spickzettel/Farben.md` |
 | Formulare, Tabellen, CSS | 3 |
 | `require_once` | 5 |
-| Konstanten, Operatoren, `number_format` | 6 |
+| Konstanten, Operatoren | 6 |
+| Beträge formatieren im Template: `{$betrag\|number_format:2:",":"."} €` | 7 (Spickzettel) |
+| Beträge formatieren in PHP, z. B. fürs PDF: `number_format($betrag, 2, ",", ".")` | 6 (Spickzettel) |
 | Smarty, Composer | 7 |
 | GET/POST-Gerüst, `if`, `switch`, Prüfung | 8 |
 | Funktionen | 9 |
