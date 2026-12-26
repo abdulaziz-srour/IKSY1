@@ -9,7 +9,6 @@
     require_once("./klassen/Gaestebuch.inc.php");
     
     $link = DbFunctions::connectWithDatabase();
-    $gaeste = Gaestebuch::getAlleGaeste($link);
     if($_SERVER['REQUEST_METHOD'] != "POST") {
         $smarty->assign("PHP_SELF", $_SERVER['PHP_SELF']);
         
@@ -21,7 +20,8 @@
         $smarty->assign("maxLaengeName", MAX_LAENGE_NAME);
         $smarty->assign("maxLaengeEintrag", MAX_LAENGE_EINTRAG);
         
-        if($gaeste === NULL) {
+        $gaeste = Gaestebuch::getAlleGaeste($link);
+        if(is_null($gaeste)) {
             $smarty->assign("leer", true);
         } else {
             foreach($gaeste As $index => $gast) {
@@ -40,10 +40,10 @@
         $name = trim($_POST["name"]); 
         $eintrag = trim($_POST["eintrag"]);
         $eingabeKorrekt = $name != "" && mb_strlen($name) <= MAX_LAENGE_NAME;
-        $eingabeKorrekt = $eingabeKorrekt && $eintrag != "" && mb_strlen($name) <= MAX_LAENGE_EINTRAG;
+        $eingabeKorrekt = $eingabeKorrekt && $eintrag != "" && mb_strlen($eintrag) <= MAX_LAENGE_EINTRAG;
         
         if(!$eingabeKorrekt) {
-            $smarty->assign("fehler", $eingabeKorrekt);
+            $smarty->assign("fehler", true);
         } else {
             Gaestebuch::insert($link, DbFunctions::escape($link, $name), DbFunctions::escape($link, $eintrag));
             header("Location: " . $_SERVER['PHP_SELF']);
