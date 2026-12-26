@@ -154,6 +154,7 @@ $eintrag = trim($_POST["eintrag"]);
 $eingabeKorrekt = $eingabeKorrekt && $eintrag != "" && mb_strlen($eintrag) <= MAX_LAENGE_EINTRAG;
 ```
 
+- „Höchstens 500 Zeichen“ macht `maxlength`. `rows` und `cols` sind nur die sichtbare Größe und begrenzen nichts.
 - `<textarea>` braucht ein eigenes Ende-Tag und hat **kein** `type` und kein `value`. Zwischen den Tags nichts schreiben, auch kein Leerzeichen, sonst steht es im Feld.
 - Ausgabe mit Zeilenumbrüchen: `nl2br(htmlentities($eintrag))`
 
