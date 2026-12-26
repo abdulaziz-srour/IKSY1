@@ -5,7 +5,7 @@ class DbFunctions {
 	public static function connectWithDatabase() {
 		$link=mysqli_connect('localhost', 'wiInf', 'wiInf');                   // eigener Rechner
 		//$link=mysqli_connect('pav050.hs-bochum.de', 'wiInf', 'wiInf');       // Hochschulserver
-		$query = "use wiInf_Projekt";
+		$query = "use wiInf_IKSYVorlesung";
 		self::executeQuery($link, $query);
 		return $link;
 	}
