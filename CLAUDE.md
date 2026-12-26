@@ -43,6 +43,8 @@ Angaben des Dozenten aus Moodle. Sie gehen allem anderen vor.
 - Aufbau wie die Probeklausuren 1 bis 7: **eine kleine Web-App** mit Formular, Prüfung, eigenen Klassen, Datenbank, Smarty und PDF, oft mit Diagramm.
 - **JavaScript kommt nicht dran** (Kapitel 15 entfällt).
 
+- **In allen sieben Probeklausuren steht:** „Sichern Sie die Ausgabe gegen XSS und CSRF ab!“ Also gehören `htmlentities` und das CSRF-Token in jede Lösung (Kapitel 13).
+
 **Worauf der Dozent achtet:**
 
 1. Eigene Vorlage vorbereiten und in der Klausur nur anpassen.
@@ -122,6 +124,10 @@ Angaben des Dozenten aus Moodle. Sie gehen allem anderen vor.
 - Kein SQL in `loesung.php`. Abfragen stehen in einer eigenen Klasse pro Tabelle, die `DbFunctions` benutzt.
 - Zahl prüfen, Text mit `DbFunctions::escape` **und** Apostrophen im SQL, Ausgabe mit `htmlentities` (im PDF ohne).
 - Nichts gefunden heißt `null`: mit `is_null` prüfen, bevor du das Ergebnis benutzt.
+
+**CSRF**
+- `session_start()` ganz oben, Token im GET-Zweig erzeugen, verstecktes Feld ins `<form>`, im POST-Zweig **als Erstes** vergleichen.
+- An Smarty `$_SESSION["csrfToken"]` übergeben, und zwar **nach** dem `if(!isset(...))`, nicht darin.
 
 **PDF**
 - Den Ergebnistext einmal in `$ausgabeText` bauen und für HTML und PDF benutzen. Bei mehreren Zeilen oder einer Tabelle: im Template einzelne Werte ausgeben, `$ausgabeText` mit `"\n"` nur fürs PDF.
@@ -236,6 +242,7 @@ $smarty->display("loesung.tpl");
 | Klassen, PDF | 10 |
 | Arrays, `foreach`, `asort`, Auswahlliste aus Array, Session | 11 |
 | Datenbank: welche `DbFunctions`-Funktion, SQL, `escape`, SQL-Fehlermeldungen | 12 |
+| XSS, CSRF-Token, `nl2br`, `header("Location: …")` | 13 |
 
 ---
 
@@ -257,6 +264,7 @@ Mehr davon steht am Ende jeder Kapitel-Datei.
 | `TCPDF ERROR: Some data has already been output` | Ausgabe oder Warnung vor dem PDF |
 | `Session cannot be started after headers have already been sent` | Ausgabe vor `session_start()` |
 | `Trying to access array offset on null` | Datenbank hat nichts gefunden, vorher `is_null` prüfen |
+| `CSRF Token ungültig!` bei jedem Abschicken | `session_start()`, `assign` oder das versteckte Feld fehlt, ohne Warnung |
 | `mysqli_sql_exception: …` | SQL-Fehler, Liste am Ende von Kapitel 12 |
 | `Array to string conversion` | Array mit `echo` ausgegeben, bei `[ ][ ]` im String `{ }` vergessen |
 | `Syntax error in template` | Klammer, `$` oder `{/if}` fehlt, oft kurz vor der gemeldeten Stelle |
@@ -282,6 +290,8 @@ Nicht blind abschreiben:
 - **Musterlösung 11.1/11.2:** prüft die Auswahl nicht. **11.3:** Zugangsdaten ohne Konstanten.
 - **Musterlösung 12.1:** Warnungen bei unbekannter Projektnummer, `htmlentities` fehlt.
 - **`IKSYVorlesung` und `wiInf_Projekt`:** Keine `.sql` in den Kursdateien. In `Kapitel12/sql/` liegen die Tabellen vom Hochschulserver, dazu zwei Testprojekte und nachgebaute Benutzer.
+- **Skript 13.11** (S. 164): Token fehlt beim zweiten Öffnen, weil `$csrfToken` nur im `if` gesetzt wird. **Gästebuch:** stürzt ab, wenn es leer ist, und zeigt pro Name nur einen Eintrag.
+- **Musterlösung 13.1:** Warnungen bei unbekanntem Projekt, `DEFINE` in der Funktion.
 - **Probeklausur 1:** `loesung.php` bindet `fpdf.php` ein, benutzt aber `TCPDF`. Zeile löschen (Regel 11 in Abschnitt 2).
 - **`DbFunctions`** in Probeklausur 1 und `Uebung/Loesungen` verbindet sich mit dem Hochschulserver `pav050`. Auf dem eigenen Rechner die `localhost`-Zeile aktivieren.
 - **Probeklausur 6:** als einzige ohne `.sql`. Die Datenbank `wiInf_Klemmbausteine` liegt nur auf `pav050`, erreichbar im Hochschulnetz oder per VPN. Der Export liegt auf Google Drive, einfach lokal importieren.
@@ -294,7 +304,7 @@ Nicht blind abschreiben:
 | Kapitel | Stand |
 |---|---|
 | 1 bis 12 | fertig |
-| 13 XSS, CSRF | offen |
+| 13 XSS, CSRF | vorbereitet, Aufgaben 13.1 bis 13.3 offen |
 | 14 Diagramme, QR-Codes | offen |
 | 15 JavaScript | entfällt |
 
