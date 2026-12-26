@@ -306,8 +306,7 @@ Nicht blind abschreiben:
 
 | Kapitel | Stand |
 |---|---|
-| 1 bis 12 | fertig |
-| 13 XSS, CSRF | 13.1 und 13.2 fertig, 13.3 offen |
+| 1 bis 13 | fertig |
 | 14 Diagramme, QR-Codes | offen |
 | 15 JavaScript | entfällt |
 
@@ -319,4 +318,4 @@ Nicht blind abschreiben:
 
 **Alle Datenbanken von `pav050`** (Export vom 25.12.2026) liegen auf Google Drive im Kursordner unter `Datenbanken_vom_Hochschulserver_pav050`, auch die für Aufgabe 14.4 (`wiInf_PersonenDB`). Nur geprüfte Teile auf GitHub bringen, manche Tabellen enthalten Namen.
 
-**`Klausur_Vorlage` kann schon:** GET/POST-Gerüst, Prüfung, Fehler- und Ergebnisanzeige, Klassen (`Sicherheit`, `Berechnung`, `PdfAusgabe`), PDF per Checkbox, Datenbank mit Auswahlliste (`DbFunctions`, `Projekt`). **Kommt noch:** CSRF und XSS (13), Diagramm (14).
+**`Klausur_Vorlage` kann schon:** GET/POST-Gerüst, Prüfung, Fehler- und Ergebnisanzeige, Klassen (`Sicherheit`, `Berechnung`, `PdfAusgabe`), PDF per Checkbox, Datenbank mit Auswahlliste (`DbFunctions`, `Projekt`), CSRF-Token und `htmlentities`. **Kommt noch:** Diagramm (14).
