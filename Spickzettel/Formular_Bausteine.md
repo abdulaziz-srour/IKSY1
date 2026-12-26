@@ -6,6 +6,7 @@ Ablauf in der Klausur: [Grundgerüst](#grundgerüst) kopieren, Felder einsetzen,
 |---|---|---|
 | eine Zahl | [Zahl](#zahl) | `Sicherheit::istZahlImBereich($zahl, MIN, MAX)` |
 | einen Text | [Text](#text) | `$name != "" && mb_strlen($name) <= MAX_LAENGE` |
+| mehrzeiligen Text | [Mehrzeiliger Text](#mehrzeiliger-text) | wie Text |
 | eins aus einer Liste | [Auswahlliste](#auswahlliste) | `isset($liste[$auswahl])` oder `switch` mit `default` |
 | ja oder nein, „als PDF?“ | [Checkbox](#checkbox) | keine, nur `isset($_POST["pdf"])` |
 | eins von wenigen, alle sichtbar | [Radiobuttons](#radiobuttons) | `isset`, dann wie Auswahlliste |
@@ -138,6 +139,23 @@ $eingabeKorrekt = $eingabeKorrekt && $name != "" && mb_strlen($name) <= MAX_LAEN
 - **Ausgabe im HTML immer mit `htmlentities($name)`.** Im PDF ohne, sonst steht dort `&uuml;` statt `ü`.
 - Nur bestimmte Wörter: `pattern="klein|mittel|groß" title="klein, mittel oder groß"`
 - Fünfstellige PLZ: `pattern="[0-9]{literal}{5}{/literal}" title="5 Ziffern"`. `{literal}` nur im `.tpl`, in einer `.html`-Datei steht `[0-9]{5}`.
+
+---
+
+## Mehrzeiliger Text
+
+```html
+<label for="i_eintrag">Eintrag:</label>
+<textarea name="eintrag" id="i_eintrag" rows="4" cols="40" maxlength="{$maxLaengeEintrag}" required></textarea>
+```
+
+```php
+$eintrag = trim($_POST["eintrag"]);
+$eingabeKorrekt = $eingabeKorrekt && $eintrag != "" && mb_strlen($eintrag) <= MAX_LAENGE_EINTRAG;
+```
+
+- `<textarea>` braucht ein eigenes Ende-Tag und hat **kein** `type` und kein `value`. Zwischen den Tags nichts schreiben, auch kein Leerzeichen, sonst steht es im Feld.
+- Ausgabe mit Zeilenumbrüchen: `nl2br(htmlentities($eintrag))`
 
 ---
 
