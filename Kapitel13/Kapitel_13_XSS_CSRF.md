@@ -226,6 +226,7 @@ Aufruf: `http://localhost/iks/Kapitel13/Loesungen/Aufgabe_13_1/loesung.php`
 | Restrukturierung der Website | 25 | **20.625,00 €** |
 | Onlinekampagne | 4 | **3.000,00 €** |
 | Marktanalyse | 10 | **8.250,00 €** (Grenzfall) |
+| Restrukturierung Adressdatenbank | 5 | **3.750,00 €** |
 | Umzug \<b>Rechenzentrum\</b> | 15 | **12.375,00 €**, Tags sichtbar, nichts fett, auch in der Liste |
 | Git für Einsteiger | 3 | **2.250,00 €** |
 
