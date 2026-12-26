@@ -360,6 +360,7 @@ exit();
 | `Cannot modify header information - headers already sent` | Ausgabe oder Warnung vor `header("Location: …")` |
 | `count(): Argument #1 … null given` | nichts gefunden, `is_null` statt `count` nehmen |
 | `htmlentities(): Argument #1 … must be of type string, array given` | ganzes Array übergeben, mit `foreach` einzeln umwandeln |
+| `Cannot access offset of type string on string` in `…loesung.tpl.php` | `from="{$liste}"` statt `from=$liste` im `foreach`, oder die Liste kommt aus `getHash` statt aus `getAssociativeResultArray` |
 | `Incorrect string value: '\xF0…'` | Emoji eingegeben, diese Tabelle kann keine speichern |
 | `&uuml;` oder `&lt;` sichtbar | `htmlentities` doppelt oder im PDF benutzt |
 | `<br />` als Text sichtbar | `nl2br` gehört außen: `nl2br(htmlentities($text))` |
