@@ -9,6 +9,8 @@
 	<h2>{$ueberschrift}</h2>
 	{if isset($PHP_SELF)}
 		<form method="POST" action="{$PHP_SELF}">
+			<input type="hidden" name="csrfToken" value="{$csrfToken}">   {* 3. direkt nach <form> *}
+		
 			<label for="i_projektnr">Projekt:</label>
 			<select name="projekt_nr" id="i_projektnr" required>
 				<option value="">bitte wählen</option>
