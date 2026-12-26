@@ -9,5 +9,11 @@
                     WHERE ProjektNr = $projektNr";
             return DbFunctions::getHashFromFirstRow($link, $query);
         }
+        
+        public static function getAlleProjektNrUndbezeichnungen($link) {
+            $query = "SELECT ProjektNr, Bezeichnung
+                    FROM Projekt";
+            return DbFunctions::getHash($link, $query);
+        }
     }
 ?>

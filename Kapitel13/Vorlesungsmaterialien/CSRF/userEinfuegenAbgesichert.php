@@ -15,10 +15,9 @@
     {
         if(!isset($_SESSION["csrfToken"])) 
         {
-            $csrfToken = bin2hex(random_bytes(64));
-            $_SESSION["csrfToken"] = $csrfToken;
+            $_SESSION["csrfToken"] = bin2hex(random_bytes(64));
         }
-        $smarty->assign('csrfToken', $csrfToken);
+        $smarty->assign('csrfToken', $_SESSION["csrfToken"]);
         $smarty->assign('PHP_SELF', $PHP_SELF);
     }
     else
