@@ -14,6 +14,7 @@ Inhalt: [Regeln für Claude](#1-regeln-für-claude) · [Klausur](#2-klausur) · 
 - **Ergänzen, wenn etwas Neues dauerhaft wichtig ist:** Klausurinfos, Stolperfallen, Änderungen an Umgebung oder Vorlage, Wünsche zur Arbeitsweise, abgeschlossene Kapitel.
 - In den passenden Abschnitt schreiben und Veraltetes **ersetzen**, nichts doppelt. Kurz halten: Ausführliche Erklärungen gehören in die Kapitel-Datei.
 - Die Änderung am besten in denselben Pull Request packen wie die Kapitel-Dateien. Gemergt wird vom Nutzer.
+- **Gemergt wird mit „Rebase and merge“:** alle Commits einzeln im Verlauf, kein Merge-Commit. Deshalb braucht jeder Commit eine aussagekräftige Message, und im Branch darf kein Merge-Commit stehen (`git rebase origin/master` statt `git merge`).
 - **Das Repo ist öffentlich.** Nichts Privates hinein: keine E-Mail-Adressen, Passwörter, Tokens, Termine oder Arbeitszeiten.
 
 ### So arbeiten wir
