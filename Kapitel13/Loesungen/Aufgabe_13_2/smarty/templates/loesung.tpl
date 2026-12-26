@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 	<meta charset="UTF-8">
-	<title>Projektauswertung</title>
+	<title>Gästebuch</title>
 	<link rel="stylesheet" type="text/css" href="formular.css">
 </head>
 <body>

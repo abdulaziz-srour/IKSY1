@@ -258,6 +258,7 @@ Aufruf: `http://localhost/iks/Kapitel13/Loesungen/Aufgabe_13_2/loesung.php`
 | `<b>Test</b>` | `Hallo` | Tags sichtbar, nichts fett |
 | nur Leerzeichen | `Hallo` | **Unzulässige Eingabe**, nichts gespeichert |
 | 51 Zeichen, ohne `maxlength` im Formular | `Hallo` | **Unzulässige Eingabe**, nichts gespeichert |
+| `Test` | 501 Zeichen, ohne `maxlength` im Formular | **Unzulässige Eingabe**, nichts gespeichert |
 | beliebig, Token geändert | beliebig | **CSRF Token ungültig!**, nichts gespeichert |
 
 - Nach dem Speichern `F5` drücken: Der Eintrag darf nicht doppelt erscheinen.
