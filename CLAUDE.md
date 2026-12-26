@@ -111,6 +111,7 @@ Angaben des Dozenten aus Moodle. Sie gehen allem anderen vor.
 - PHP-Prüfung testen: kurz `novalidate` ins `<form>` schreiben.
 
 **Funktionen und Klassen**
+- **Rechnungen gehören in eine eigene Klasse** (`Berechnung` in der Vorlage), nicht in `loesung.php`. Das verlangen die Probeklausuren 1 bis 5 und 7 ausdrücklich.
 - Werte kommen als Parameter hinein und gehen mit `return` hinaus. Kein `echo`, `define`, `$_POST`, `$smarty` oder `global` darin.
 - Klassenfunktionen sind `public static`. Aufruf von außen `Klasse::funktion()`, in derselben Klasse `self::funktion()`. Ohne `self::` geht es nicht, anders als in Java.
 
