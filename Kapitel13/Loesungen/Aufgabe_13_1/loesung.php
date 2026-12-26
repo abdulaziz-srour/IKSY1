@@ -7,8 +7,8 @@
 
     require_once("./includes/startTemplate.inc.php");
     require_once("./klassen/DbFunctions.inc.php");
-    require_once("./klassen/Sicherheit.inc.php");
     require_once("./klassen/Projekt.inc.php");
+    require_once("./klassen/Projektkosten.inc.php");
     
     $link = DbFunctions::connectWithDatabase();
     $projekte = Projekt::getAlleProjektNrUndbezeichnungen($link);
@@ -20,8 +20,10 @@
         }
         $smarty->assign("csrfToken", $_SESSION["csrfToken"]);
         
-        foreach($projekte As $nummer => $bezeichnung) {               // Auswahlliste aus getHash
-            $projekte[$nummer] = htmlentities($bezeichnung);
+        if(!is_null($projekte)) {
+            foreach($projekte As $nummer => $bezeichnung) {
+                $projekte[$nummer] = htmlentities($bezeichnung);
+            }
         }
         $smarty->assign("projekte", $projekte);
     } else {
@@ -31,12 +33,11 @@
         }
         
         $projektNr = $_POST["projekt_nr"];
-        if(!isset($projekte[$projektNr])) {      // 1. prüfen
+        if(!isset($projekte[$projektNr])) {
             $smarty->assign("fehler", true);
         } else {
-            $link = DbFunctions::connectWithDatabase();                         // 2. verbinden
-            $projekt = Projekt::getProjektByNr($link, $projektNr);                    // 3. holen
-            if(is_null($projekt)) {                                               // 4. gefunden?
+            $projekt = Projekt::getProjektByNr($link, $projektNr);
+            if(is_null($projekt)) {
                 $smarty->assign("keinProjekt", true);
             } else {
                 $smarty->assign("projektNr", $projektNr);
@@ -45,11 +46,7 @@
                 $aufwandTage = $projekt["AufwandTage"];
                 $smarty->assign("projektAufwandTage", $aufwandTage);
                 
-                $projektkosten = $aufwandTage * 750;
-                if($aufwandTage >= ZUSATZKOSTEN_AB_PERSONENTAGE) {
-                    $projektkosten = $projektkosten * (100 + ZUSATZKOSTEN_IN_PROZENT) / 100;
-                }
-                $smarty->assign("projektkosten", $projektkosten);
+                $smarty->assign("projektkosten", Projektkosten::berechneKosten($aufwandTage));
             }
         }
     }

@@ -305,7 +305,7 @@ Nicht blind abschreiben:
 | Kapitel | Stand |
 |---|---|
 | 1 bis 12 | fertig |
-| 13 XSS, CSRF | vorbereitet, Aufgaben 13.1 bis 13.3 offen |
+| 13 XSS, CSRF | 13.1 fertig, 13.2 und 13.3 offen |
 | 14 Diagramme, QR-Codes | offen |
 | 15 JavaScript | entfällt |
 
