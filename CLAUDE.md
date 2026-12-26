@@ -42,7 +42,6 @@ Angaben des Dozenten aus Moodle. Sie gehen allem anderen vor.
 - Erlaubt: alles auf Papier (Skript, Übungen, Spickzettel) und ein Taschenrechner, der nicht kommunizieren kann.
 - Aufbau wie die Probeklausuren 1 bis 7: **eine kleine Web-App** mit Formular, Prüfung, eigenen Klassen, Datenbank, Smarty und PDF, oft mit Diagramm.
 - **JavaScript kommt nicht dran** (Kapitel 15 entfällt).
-
 - **In allen sieben Probeklausuren steht:** „Sichern Sie die Ausgabe gegen XSS und CSRF ab!“ Also gehören `htmlentities` und das CSRF-Token in jede Lösung (Kapitel 13).
 
 **Worauf der Dozent achtet:**
@@ -112,6 +111,7 @@ Angaben des Dozenten aus Moodle. Sie gehen allem anderen vor.
 - PHP-Prüfung testen: kurz `novalidate` ins `<form>` schreiben.
 
 **Funktionen und Klassen**
+- **Rechnungen gehören in eine eigene Klasse** (`Berechnung` in der Vorlage), nicht in `loesung.php`. Das verlangen die Probeklausuren 1 bis 5 und 7 ausdrücklich.
 - Werte kommen als Parameter hinein und gehen mit `return` hinaus. Kein `echo`, `define`, `$_POST`, `$smarty` oder `global` darin.
 - Klassenfunktionen sind `public static`. Aufruf von außen `Klasse::funktion()`, in derselben Klasse `self::funktion()`. Ohne `self::` geht es nicht, anders als in Java.
 
@@ -235,7 +235,9 @@ $smarty->display("loesung.tpl");
 | **Farben** (Name, RGB für TCPDF, Hexcode) | `Spickzettel/Farben.md` |
 | Formulare, Tabellen, CSS | 3 |
 | `require_once` | 5 |
-| Konstanten, Operatoren, `number_format` | 6 |
+| Konstanten, Operatoren | 6 |
+| Beträge formatieren im Template: `{$betrag\|number_format:2:",":"."} €` | 7 (Spickzettel) |
+| Beträge formatieren in PHP, z. B. fürs PDF: `number_format($betrag, 2, ",", ".")` | 6 (Spickzettel) |
 | Smarty, Composer | 7 |
 | GET/POST-Gerüst, `if`, `switch`, Prüfung | 8 |
 | Funktionen | 9 |
@@ -304,11 +306,13 @@ Nicht blind abschreiben:
 | Kapitel | Stand |
 |---|---|
 | 1 bis 12 | fertig |
-| 13 XSS, CSRF | vorbereitet, Aufgaben 13.1 bis 13.3 offen |
+| 13 XSS, CSRF | 13.1 fertig, 13.2 und 13.3 offen |
 | 14 Diagramme, QR-Codes | offen |
 | 15 JavaScript | entfällt |
 
 **Danach:** Probeklausur 1 (Copy-Shop mit Datenbank, PDF, XSS und CSRF, seit 22.12.2026 auf Sciebo), dann Probeklausur 2. Der Dozent empfiehlt, die Lösungen zu 12.1 und 13.1 als Vorlage für alle weiteren Aufgaben zu nehmen. Die Probeklausuren 3 bis 7 bleiben als Generalprobe unter Zeitdruck bis kurz vor der Klausur liegen.
+
+**Ganz am Ende, nach allen Kapiteln:** Das Nachschlagen schneller machen. Die Spickzettel sind über viele Kapitel-Dateien verteilt, das dauert in der Klausur zu lange (Wunsch des Nutzers). Bis dahin nichts umbauen.
 
 **Kursdateien:** zuletzt am 24.12.2026 mit Moodle und Sciebo abgeglichen. Google Drive ist auf diesem Stand. Claude kann in Drive nur Dateien ersetzen, die Claude selbst hochgeladen hat. Ältere löscht der Nutzer vorher selbst.
 
